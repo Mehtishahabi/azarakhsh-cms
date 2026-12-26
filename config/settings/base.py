@@ -155,6 +155,9 @@ STORAGES = {
 if MEDIA_STORAGE_BACKEND != "local":
     # Any importable Storage class path, e.g. storages.backends.s3.S3Storage
     STORAGES["default"] = {"BACKEND": MEDIA_STORAGE_BACKEND}
+# Vercel Blob (apps.media_library.blob_storage.VercelBlobStorage); the token is added by Vercel.
+BLOB_READ_WRITE_TOKEN = env("BLOB_READ_WRITE_TOKEN", default="")
+BLOB_BASE_URL = env("BLOB_BASE_URL", default="")
 
 # Upload limits (bytes); enforced in media_library validators.
 MAX_IMAGE_UPLOAD_SIZE = env.int("MAX_IMAGE_UPLOAD_SIZE", default=10 * 1024 * 1024)
