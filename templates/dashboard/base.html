@@ -1,0 +1,47 @@
+{% load static dashboard_tags %}<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}داشبورد{% endblock %} | پنل مدیریت {{ site.site_name_fa }}</title>
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  {% include "components/theme_style.html" %}
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="منوی پنل مدیریت">
+    <a class="brand" href="{% url 'dashboard:index' %}"><span class="brand-mark" aria-hidden="true"></span><span>پنل مدیریت</span></a>
+    <nav>
+      {% dashboard_nav as nav %}
+      {% for g in nav %}
+      <details{% if g.open or forloop.first %} open{% endif %}>
+        <summary>{% icon g.icon 18 %} {{ g.title }} {% icon "chevron-down" 14 "icon chev" %}</summary>
+        <ul>{% for l in g.links %}<li><a href="{{ l.url }}"{% if l.active %} class="active" aria-current="page"{% endif %}>{{ l.label }}</a></li>{% endfor %}</ul>
+      </details>
+      {% endfor %}
+    </nav>
+  </aside>
+  <div>
+    <header class="topbar">
+      <button type="button" class="btn btn-icon menu-btn" aria-controls="sidebar" aria-expanded="false">{% icon "menu" 20 "icon" "منو" %}</button>
+      <a class="btn btn-sm" href="/" target="_blank" rel="noopener">{% icon "external" 16 %} مشاهده سایت</a>
+      <span class="spacer"></span>
+      <div class="user">
+        <a href="{% url 'dashboard:profile' %}" style="color:inherit;text-decoration:none">{{ request.user.display_name }}</a>
+        <form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button class="btn btn-sm" type="submit">{% icon "logout" 16 %} خروج</button></form>
+      </div>
+    </header>
+    <main class="content" id="main">
+      {% block breadcrumbs %}{% endblock %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<div class="toasts" role="status" aria-live="polite">{% for m in messages %}<div class="toast {{ m.tags }}"><span>{{ m }}</span><button type="button" aria-label="بستن">×</button></div>{% endfor %}</div>
+<script>window.HD_URLS = {picker: "{% url 'dashboard:media_picker' %}", upload: "{% url 'dashboard:media_upload' %}"};</script>
+<script src="{% static 'js/dashboard.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

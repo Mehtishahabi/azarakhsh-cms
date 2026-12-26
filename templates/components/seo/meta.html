@@ -1,0 +1,27 @@
+{% if seo %}
+<title>{{ seo.title }}</title>
+<meta name="description" content="{{ seo.description }}">
+<meta name="robots" content="{% if is_preview %}noindex, nofollow{% else %}{{ seo.robots }}{% endif %}">
+<link rel="canonical" href="{{ seo.canonical }}">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="{{ seo.og_type }}">
+<meta property="og:site_name" content="{{ site.site_name_fa }}">
+<meta property="og:title" content="{{ seo.og_title }}">
+<meta property="og:description" content="{{ seo.og_description }}">
+<meta property="og:url" content="{{ seo.canonical }}">
+{% if seo.og_image %}<meta property="og:image" content="{{ seo.og_image }}">{% endif %}
+<meta name="twitter:card" content="{{ seo.twitter_card }}">
+{% if seo.twitter_site %}<meta name="twitter:site" content="{{ seo.twitter_site }}">{% endif %}
+<meta name="twitter:title" content="{{ seo.og_title }}">
+<meta name="twitter:description" content="{{ seo.og_description }}">
+{% if seo.og_image %}<meta name="twitter:image" content="{{ seo.og_image }}">{% endif %}
+{% if page_obj and page_obj.has_previous %}<link rel="prev" href="?{% url_replace page=page_obj.previous_page_number %}">{% endif %}
+{% if page_obj and page_obj.has_next %}<link rel="next" href="?{% url_replace page=page_obj.next_page_number %}">{% endif %}
+{% for block in seo.jsonld %}<script type="application/ld+json">{{ block }}</script>
+{% endfor %}
+{% else %}
+<title>{% block fallback_title %}{{ page.title|default:site.site_name_fa }}{% endblock %}</title>
+<meta name="robots" content="noindex, nofollow">
+{% endif %}
+{% if seo_settings.google_site_verification %}<meta name="google-site-verification" content="{{ seo_settings.google_site_verification }}">{% endif %}
+{% if seo_settings.bing_site_verification %}<meta name="msvalidate.01" content="{{ seo_settings.bing_site_verification }}">{% endif %}

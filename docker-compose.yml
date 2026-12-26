@@ -1,0 +1,50 @@
+# Secrets come from .env (never baked into the image).
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      retries: 5
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db
+      REDIS_URL: redis://redis:6379/0
+      MEDIA_ROOT: /data/media
+      PRIVATE_MEDIA_ROOT: /data/private
+    volumes: [media:/data/media, private:/data/private, static:/app/staticfiles]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+  scheduler:
+    # Runs scheduled publishing every minute.
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: {DB_HOST: db, REDIS_URL: "redis://redis:6379/0", MEDIA_ROOT: /data/media, PRIVATE_MEDIA_ROOT: /data/private}
+    volumes: [media:/data/media, private:/data/private]
+    command: sh -c "while true; do python manage.py publish_scheduled; sleep 60; done"
+    depends_on:
+      db: {condition: service_healthy}
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports: ["80:80"]
+    volumes:
+      - ./deploy/nginx.docker.conf:/etc/nginx/conf.d/default.conf:ro
+      - static:/srv/static:ro
+      - media:/srv/media:ro
+    depends_on: [web]
+volumes: {pgdata: {}, media: {}, private: {}, static: {}}

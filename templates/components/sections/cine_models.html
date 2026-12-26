@@ -1,0 +1,24 @@
+{% include "components/font_face.html" with fam=s.d_title_font %}{% include "components/font_face.html" with fam=s.d_text_font %}<section class="cine-s cine-models{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}" style="{% cine_vars s %}"{% if style.anchor %} id="{{ style.anchor }}"{% endif %} data-section="{{ section_id }}">
+  {% if s.title %}<h2 class="cine-heading cine-indent" data-cine-reveal><span dir="auto">{{ s.title }}</span></h2>{% endif %}
+  <div class="cine-models__box">
+    <ul class="cine-models__grid" role="list">
+      {% for it in s.items %}
+      <li class="cine-model" data-cine-reveal{% if it.video %} data-cine-hover{% endif %}>
+        <div class="cine-model__media">
+          {% if it.image %}{% picture it.image "" "(max-width: 767px) 100vw, 40vw" False it.alt %}{% endif %}
+          {% if it.video %}<video class="cine-model__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="{{ it.video.url }}"></video>{% endif %}
+        </div>
+        {% if it.eyebrow or it.title_image or it.title %}
+        <div class="cine-model__top">
+          {% if it.eyebrow %}<p class="cine-model__eyebrow"><span dir="auto">{{ it.eyebrow }}</span></p>{% endif %}
+          {% if it.title_image %}<h3 class="cine-model__title"><img src="{{ it.title_image.url }}" alt="{{ it.title|default:it.alt }}" loading="lazy"{% if it.title_image.width %} width="{{ it.title_image.width }}" height="{{ it.title_image.height }}"{% endif %}></h3>
+          {% elif it.title %}<h3 class="cine-model__title"><span dir="auto">{{ it.title }}</span></h3>{% endif %}
+        </div>
+        {% endif %}
+        {% if it.link %}<a class="cine-underline cine-model__link" href="{{ it.link }}"><span dir="auto">{{ it.link_text|default:"بیشتر بدانید" }}</span>{% if it.title %}<span class="sr-only"> — {{ it.title }}</span>{% endif %}</a>{% endif %}
+        {% if it.link %}<a class="cine-model__cover" href="{{ it.link }}" tabindex="-1" aria-hidden="true"></a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

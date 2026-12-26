@@ -1,0 +1,14 @@
+{% include "components/section_open.html" %}
+  <div class="container">{% include "components/section_head.html" %}
+    <ul class="contact-list">
+      {% if site.phone %}<li>{% icon "phone" 22 %}<div><strong>تلفن</strong><br><a href="tel:{{ site.phone }}" dir="ltr">{{ site.phone|fa_digits }}</a></div></li>{% endif %}
+      {% if site.mobile %}<li>{% icon "phone" 22 %}<div><strong>موبایل</strong><br><a href="tel:{{ site.mobile }}" dir="ltr">{{ site.mobile|fa_digits }}</a></div></li>{% endif %}
+      {% if site.email %}<li>{% icon "mail" 22 %}<div><strong>ایمیل</strong><br><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></li>{% endif %}
+      {% if site.office_address %}<li>{% icon "pin" 22 %}<div><strong>دفتر مرکزی</strong><br>{{ site.office_address }}</div></li>{% endif %}
+      {% if site.factory_address %}<li>{% icon "factory" 22 %}<div><strong>کارخانه</strong><br>{{ site.factory_address }}</div></li>{% endif %}
+      {% if site.working_hours %}<li>{% icon "clock" 22 %}<div><strong>ساعات کاری</strong><br>{{ site.working_hours }}</div></li>{% endif %}
+      {% if not site.phone and not site.email and not site.office_address %}<li>اطلاعات تماس هنوز در تنظیمات سایت ثبت نشده است.</li>{% endif %}
+    </ul>
+    {% if s.show_map and site.map_latitude and site.map_longitude %}<p style="margin-top:1.5rem"><a class="btn btn-outline" href="https://www.openstreetmap.org/?mlat={{ site.map_latitude }}&amp;mlon={{ site.map_longitude }}#map=16/{{ site.map_latitude }}/{{ site.map_longitude }}" target="_blank" rel="noopener">{% icon "pin" 18 %} مشاهده روی نقشه</a></p>{% endif %}
+  </div>
+</section>

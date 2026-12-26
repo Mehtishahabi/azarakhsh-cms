@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block title %}کاربران{% endblock %}
+{% block content %}
+<div class="page-head"><h1>کاربران</h1><div class="actions"><a class="btn" href="{% url 'dashboard:roles' %}">نقش‌ها و مجوزها</a>{% if can_create %}<a class="btn btn-primary" href="{% url 'dashboard:users_create' %}">{% icon "plus" 16 %} کاربر جدید</a>{% endif %}</div></div>
+<div class="panel">
+  <form class="filters" method="get"><input class="input" type="search" name="q" value="{{ request.GET.q }}" placeholder="نام، نام کاربری، ایمیل…" aria-label="جست‌وجو">
+    <select class="input" name="active" aria-label="وضعیت"><option value="">همه</option><option value="1"{% if request.GET.active == "1" %} selected{% endif %}>فعال</option><option value="0"{% if request.GET.active == "0" %} selected{% endif %}>غیرفعال</option></select>
+    <button class="btn" type="submit" data-no-loading>اعمال</button></form>
+  <div class="table-wrap"><table class="data"><thead><tr><th>نام کاربری</th><th>نام</th><th>ایمیل</th><th>نقش‌ها</th><th>وضعیت</th><th>آخرین ورود</th><th></th></tr></thead><tbody>
+  {% for u in page_obj %}<tr>
+    <td><a href="{% url 'dashboard:users_edit' u.pk %}"><strong>{{ u.username }}</strong></a>{% if u.is_superuser %} <span class="status st-approved">مدیر کل</span>{% endif %}</td>
+    <td>{{ u.get_full_name|default:"—" }}</td><td>{{ u.email|default:"—" }}</td>
+    <td>{% for g in u.groups.all %}<span class="status">{{ g.name }}</span> {% empty %}—{% endfor %}</td>
+    <td>{% if u.is_active %}<span class="status st-published">فعال</span>{% else %}<span class="status">غیرفعال</span>{% endif %}</td>
+    <td>{{ u.last_login|jdate:"time"|default:"—" }}</td>
+    <td><a class="btn btn-sm" href="{% url 'dashboard:users_edit' u.pk %}">{% if can_edit %}ویرایش{% else %}مشاهده{% endif %}</a></td>
+  </tr>{% empty %}<tr><td colspan="7" class="empty">کاربری یافت نشد.</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% include "dashboard/components/pagination.html" %}
+</div>
+{% endblock %}

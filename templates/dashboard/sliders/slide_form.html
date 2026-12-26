@@ -1,0 +1,13 @@
+{% extends "dashboard/components/simple_form.html" %}
+{% block title %}{% if slide %}ویرایش اسلاید{% else %}اسلاید جدید{% endif %}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:sliders_list' %}">اسلایدرها</a> / <a href="{% url 'dashboard:sliders_edit' slider.pk %}">{{ slider.title }}</a> / {% if slide %}{{ slide }}{% else %}اسلاید جدید{% endif %}</div>
+<div class="page-head"><h1>{% if slide %}ویرایش اسلاید{% else %}اسلاید جدید{% endif %}</h1>
+{% if slide %}<form method="post" action="{% url 'dashboard:slide_delete' slider.pk slide.pk %}" data-confirm="اسلاید حذف شود؟">{% csrf_token %}<button class="btn btn-danger" type="submit">حذف اسلاید</button></form>{% endif %}</div>
+<div class="alert alert-info">ویدیوهای خودکار باید بی‌صدا باشند (محدودیت مرورگرها). برای ویدیو یک تصویر Poster انتخاب کنید تا قبل از بارگذاری نمایش داده شود.</div>
+<form method="post" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="panel"><div class="form-grid">{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}</div></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره</button><a class="btn" href="{% url 'dashboard:sliders_edit' slider.pk %}">انصراف</a></div>
+</form>
+{% endblock %}

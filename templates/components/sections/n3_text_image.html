@@ -1,0 +1,12 @@
+{% include "components/n3_open.html" %}
+  <div class="n3-text-image n3-text-image--media-{{ s.position|default:'end' }}">
+    <div class="n3-container n3-text-image__container">
+      <div class="n3-text-image__text">
+        {% if s.title %}<h3 class="n3-h4-title n3-text-image__title" dir="auto">{{ s.title }}</h3>{% endif %}
+        {% if s.text %}<div class="n3-body-m" dir="auto"><p>{{ s.text|linebreaksbr }}</p></div>{% endif %}
+        {% include "components/n3_button.html" with text=s.cta_text link=s.cta_link %}
+      </div>
+      <div class="n3-text-image__media">{% include "components/n3_media.html" with m=s.media %}</div>
+    </div>
+  </div>
+</section>

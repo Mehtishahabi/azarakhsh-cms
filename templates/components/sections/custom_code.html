@@ -1,0 +1,7 @@
+{% if s.wrap_section %}{% include "components/section_open.html" %}<div class="container">{% endif %}
+<div id="{{ cc_root_id }}" class="cc-root"{% if not s.wrap_section %} data-section="{{ section_id }}"{% endif %}>{{ cc_html|safe }}</div>
+{% if cc_css %}<style>{{ cc_css|safe }}</style>{% endif %}
+{% if cc_js %}<script>(function (root, vars, items) {
+{{ cc_js|safe }}
+})(document.getElementById("{{ cc_root_id }}"), {{ cc_vars_json|safe }}, {{ cc_items_json|safe }});</script>{% endif %}
+{% if s.wrap_section %}</div></section>{% endif %}

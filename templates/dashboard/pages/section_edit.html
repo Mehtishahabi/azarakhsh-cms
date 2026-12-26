@@ -1,0 +1,31 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}ویرایش بخش: {{ section.admin_name }}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:pages_list' %}">صفحات</a> / <a href="{% url 'dashboard:page_builder' page.pk %}">{{ page.title }}</a> / {{ section.admin_name }}</div>
+<div class="page-head">
+  <div><h1>{{ section.admin_name }}</h1><span class="muted">نوع بخش: {{ type.label }}</span></div>
+  <div class="actions"><button type="button" class="btn" id="live-preview" data-url="{% url 'dashboard:section_live_preview' page.pk section.pk %}">{% icon "eye" 16 %} پیش‌نمایش بدون ذخیره</button></div>
+</div>
+{% if errors_json %}<div class="alert alert-error" role="alert">برخی فیلدها خطا دارند. موارد مشخص‌شده را اصلاح کنید.</div>{% endif %}
+<form method="post" id="section-form" novalidate>{% csrf_token %}
+  <input type="hidden" name="data" id="id_data">
+  <div class="cols-main">
+    <div class="panel"><h2>محتوا</h2><div id="section-editor" data-readonly="{% if can_edit %}0{% else %}1{% endif %}"></div></div>
+    <aside class="panel">
+      <h2>تنظیمات بخش</h2>
+      {% for f in meta_form %}{% if f.name != "custom_css" %}{% include "dashboard/components/field.html" %}{% endif %}{% endfor %}
+      <p class="help muted">تنظیمات ظاهری فقط از گزینه‌های مجاز انتخاب می‌شوند تا قالب سایت آسیب نبیند.</p>
+      <h2 id="custom-css-panel">CSS سفارشی این بخش</h2>
+      {% with f=meta_form.custom_css %}{% include "dashboard/components/field.html" %}{% endwith %}
+    </aside>
+  </div>
+  {% if can_edit %}<div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره</button><button class="btn" type="submit" name="save_close">ذخیره و بازگشت به صفحه‌ساز</button><a class="btn" href="{% url 'dashboard:page_builder' page.pk %}">انصراف</a></div>{% endif %}
+</form>
+{{ schema_json|json_script:"schema-json" }}
+{{ data_json|json_script:"data-json" }}
+{{ errors_json|json_script:"errors-json" }}
+{{ media_json|json_script:"media-json" }}
+{{ refs_json|json_script:"refs-json" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/section-editor.js' %}" defer></script>{% endblock %}

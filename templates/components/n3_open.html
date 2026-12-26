@@ -1,0 +1,2 @@
+<section class="n3-section s-{{ type }}{% if style.background and style.background != 'default' %} bg-{{ style.background }}{% endif %}{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}" data-section="{{ section_id }}"{% if style.anchor %} id="{{ style.anchor }}"{% endif %}>
+{% if s.section_title and not hide_section_title %}<h2 class="n3-h2-title n3-container" dir="auto">{{ s.section_title }}</h2>{% endif %}

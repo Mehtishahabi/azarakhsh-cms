@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% block title %}تنظیمات سئو{% endblock %}
+{% block content %}
+<div class="page-head"><h1>تنظیمات سئو</h1><div class="actions"><a class="btn" href="/sitemap.xml" target="_blank" rel="noopener">مشاهده Sitemap</a><a class="btn" href="/robots.txt" target="_blank" rel="noopener">مشاهده Robots.txt</a><a class="btn" href="{% url 'dashboard:redirects_list' %}">Redirectها</a></div></div>
+<div class="alert alert-info">Sitemap به‌صورت خودکار از صفحات، محصولات، مقالات و سایر محتوای منتشرشده با وضعیت index ساخته می‌شود. Robots.txt شامل قوانین امن پایه است و قوانین اضافه فقط از دستورات مجاز پذیرفته می‌شود. سئوی هر صفحه از تب «سئو» در فرم همان صفحه تنظیم می‌شود.</div>
+<form method="post" novalidate>{% csrf_token %}
+  <div class="panel"><div class="form-grid">{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}</div></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره</button></div>
+</form>
+{% endblock %}

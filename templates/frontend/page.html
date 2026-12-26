@@ -1,0 +1,8 @@
+{% extends "frontend/base.html" %}
+{% load cms_tags %}
+{% block body_class %}{% if is_home %}is-home{% endif %}{% endblock %}
+{% block content %}
+{% if page.hero_style and page.hero_style != "default" %}{% page_hero page.title obj=page %}{% elif page.show_title or seo.breadcrumbs and not is_home %}{% if page.show_title %}{% include "components/page_hero.html" with heading=page.title %}{% else %}<div class="container" style="padding-top:1.2rem">{% include "components/breadcrumbs.html" %}</div>{% endif %}{% endif %}
+{{ sections_html }}
+{% if not sections_html %}<div class="container empty-state"><p>محتوایی برای نمایش وجود ندارد.</p></div>{% endif %}
+{% endblock %}

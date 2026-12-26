@@ -1,0 +1,15 @@
+{% extends "dashboard/base.html" %}
+{% comment %}Generic single-form page. Context: title, back_url, back_label, form, readonly{% endcomment %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+{% if back_url %}<div class="breadcrumbs"><a href="{{ back_url }}">{{ back_label }}</a> / {{ title }}</div>{% endif %}
+<div class="page-head"><h1>{{ title }}</h1>{% block head_actions %}{% endblock %}</div>
+{% block before %}{% endblock %}
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="panel"><div class="form-grid">{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}</div></div>
+  {% block after_fields %}{% endblock %}
+  {% if not readonly %}<div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره</button>{% if back_url %}<a class="btn" href="{{ back_url }}">انصراف</a>{% endif %}</div>{% endif %}
+</form>
+{% block after %}{% endblock %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "dashboard/crud/form.html" %}
+{% block extra_panels %}
+{% if object %}
+<div class="panel">
+  <div class="panel-head"><h2>آیتم‌های منو</h2>{% if editable %}<a class="btn btn-primary btn-sm" href="{% url 'dashboard:menu_item_create' object.pk %}">{% icon "plus" 15 %} افزودن آیتم</a>{% endif %}</div>
+  <p class="muted" style="font-size:.85rem">با کشیدن یا دکمه‌های ↑↓ ترتیب را تغییر دهید؛ با ← / → آیتم را زیرمجموعه (Dropdown) یا خارج کنید. حداکثر سه سطح.</p>
+  {% if items %}
+  <ol class="sortable" {% if editable %}data-sortable="{% url 'dashboard:menu_reorder' object.pk %}" data-nested="1"{% endif %}>
+    {% for it in items %}
+    <li data-id="{{ it.pk }}" data-parent="{{ it.parent_id|default:'' }}" class="depth-{{ it.depth }}{% if not it.is_active %} inactive{% endif %}">
+      {% if editable %}<button type="button" class="handle" aria-label="جابه‌جایی">{% icon "grip" 18 %}</button>{% endif %}
+      <div class="meta"><strong>{{ it.title }}</strong><small>{{ it.get_link_type_display }} — <code>{{ it.get_url }}</code>{% if it.open_in_new_tab %} — تب جدید{% endif %}{% if it.nofollow %} — nofollow{% endif %}{% if not it.target_is_public %} — <span style="color:var(--d-warning)">مقصد منتشر نشده (نمایش داده نمی‌شود)</span>{% endif %}</small></div>
+      <div class="actions">
+        {% if editable %}
+        <button type="button" class="btn btn-sm btn-icon" data-move="up" aria-label="بالا">↑</button>
+        <button type="button" class="btn btn-sm btn-icon" data-move="down" aria-label="پایین">↓</button>
+        <button type="button" class="btn btn-sm btn-icon" data-move="indent" aria-label="زیرمجموعه آیتم قبلی">←</button>
+        <button type="button" class="btn btn-sm btn-icon" data-move="outdent" aria-label="خروج از زیرمجموعه">→</button>
+        {% endif %}
+        <a class="btn btn-sm" href="{% url 'dashboard:menu_item_edit' object.pk it.pk %}">ویرایش</a>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<p class="empty">آیتمی وجود ندارد.</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

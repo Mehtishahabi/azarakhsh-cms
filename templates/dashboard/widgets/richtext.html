@@ -1,0 +1,18 @@
+<div class="rte" data-rte>
+  <div class="rte-toolbar" role="toolbar" aria-label="ابزار ویرایش متن">
+    <select data-format aria-label="قالب پاراگراف"><option value="">قالب…</option><option value="P">پاراگراف</option><option value="H2">تیتر ۲</option><option value="H3">تیتر ۳</option><option value="H4">تیتر ۴</option><option value="H5">تیتر ۵</option><option value="H6">تیتر ۶</option><option value="BLOCKQUOTE">نقل‌قول</option></select>
+    <button type="button" data-cmd="bold" aria-label="پررنگ"><b>B</b></button>
+    <button type="button" data-cmd="italic" aria-label="مورب"><i>I</i></button>
+    <button type="button" data-cmd="insertUnorderedList" aria-label="فهرست نقطه‌ای">•</button>
+    <button type="button" data-cmd="insertOrderedList" aria-label="فهرست شماره‌دار">۱.</button>
+    <button type="button" data-cmd="createLink" aria-label="لینک">لینک</button>
+    <button type="button" data-cmd="unlink" aria-label="حذف لینک">حذف لینک</button>
+    <button type="button" data-cmd="insertImage" aria-label="درج تصویر">تصویر</button>
+    <button type="button" data-cmd="insertVideo" aria-label="درج ویدیو">ویدیو</button>
+    <button type="button" data-cmd="insertTable" aria-label="درج جدول">جدول</button>
+    <button type="button" data-cmd="removeFormat" aria-label="پاک کردن قالب">پاک‌سازی</button>
+    <button type="button" data-cmd="source" aria-label="نمایش HTML">HTML</button>
+  </div>
+  <div class="rte-area" contenteditable="true" role="textbox" aria-multiline="true"></div>
+  <textarea name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>{% if widget.value %}{{ widget.value }}{% endif %}</textarea>
+</div>

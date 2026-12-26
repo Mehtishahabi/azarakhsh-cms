@@ -1,0 +1,10 @@
+{# Title (text or brand image with the text as alt), tagline and CTAs. Expects s, tag ("h1"/"h2"). #}
+{% if s.eyebrow %}<p class="cine-eyebrow"><span dir="auto">{{ s.eyebrow }}</span></p>{% endif %}
+{% if tag == "h1" %}<h1 class="cine-display{% if s.title_image %} has-image{% endif %}">{% else %}<h2 class="cine-display{% if s.title_image %} has-image{% endif %}">{% endif %}{% if s.title_image %}<img class="cine-title-img" src="{{ s.title_image.url }}" alt="{{ s.title }}"{% if s.title_image.width %} width="{{ s.title_image.width }}" height="{{ s.title_image.height }}"{% endif %}{% if tag == "h1" %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>{% else %}<span dir="auto">{{ s.title }}</span>{% endif %}{% if tag == "h1" %}</h1>{% else %}</h2>{% endif %}
+{% if s.subtitle %}<p class="cine-tagline"><span dir="auto">{{ s.subtitle }}</span></p>{% endif %}
+{% if s.cta_text and s.cta_link or s.cta2_text and s.cta2_link %}
+<div class="cine-actions">
+  {% if s.cta_text and s.cta_link %}<a class="cine-pill cine-pill--{{ s.cta_style|default:'outline' }}" href="{{ s.cta_link }}"><span dir="auto">{{ s.cta_text }}</span></a>{% endif %}
+  {% if s.cta2_text and s.cta2_link %}<a class="cine-pill cine-pill--outline" href="{{ s.cta2_link }}"><span dir="auto">{{ s.cta2_text }}</span></a>{% endif %}
+</div>
+{% endif %}

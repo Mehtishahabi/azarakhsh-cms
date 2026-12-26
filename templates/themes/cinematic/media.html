@@ -1,0 +1,31 @@
+{# Cinematic media frame. Expects: s (section data), eager (bool). Poster always renders first: it is the no-JS, #}
+{# reduced-motion, autoplay-blocked and error fallback. Video sources stay in data-* until the frame is near the viewport. #}
+{% with m=s.media mm=s.mobile_media %}
+<div class="cine-media" style="--fp:{{ s.focal|default:'center' }};--fp-m:{{ s.mobile_focal|default:'center' }}">
+  {% first_of s.poster m.poster as poster %}{% first_of s.mobile_poster mm.poster as mposter %}
+  {% if m and m.kind == "image" %}
+    <picture class="cine-media__poster">
+      {% if mm and mm.kind == "image" %}<source media="(max-width: 767px)" srcset="{{ mm.url }}">{% elif mposter %}<source media="(max-width: 767px)" srcset="{{ mposter.url }}">{% endif %}
+      {% if m.webp_file %}<source type="image/webp" srcset="{{ m.webp_file.url }}">{% endif %}
+      <img src="{{ m.url }}" alt="{{ s.alt }}" {% if m.width %}width="{{ m.width }}" height="{{ m.height }}"{% endif %} loading="{{ eager|yesno:'eager,lazy' }}"{% if eager %} fetchpriority="high"{% endif %} decoding="async">
+    </picture>
+  {% elif poster or mposter or mm.kind == "image" %}
+    <picture class="cine-media__poster">
+      {% if mm and mm.kind == "image" %}<source media="(max-width: 767px)" srcset="{{ mm.url }}">{% elif mposter %}<source media="(max-width: 767px)" srcset="{{ mposter.url }}">{% endif %}
+      <img src="{% if poster %}{{ poster.url }}{% elif mposter %}{{ mposter.url }}{% else %}{{ mm.url }}{% endif %}" alt="{{ s.alt }}" loading="{{ eager|yesno:'eager,lazy' }}"{% if eager %} fetchpriority="high"{% endif %} decoding="async">
+    </picture>
+  {% else %}
+    <div class="cine-media__poster cine-media__fallback" aria-hidden="true"></div>
+  {% endif %}
+  {% if m and m.kind == "video" or mm and mm.kind == "video" %}
+    <video class="cine-media__video" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"
+      data-cine-video{% if eager %} data-eager="1"{% endif %}
+      {% if m.kind == "video" %} data-src="{{ m.url }}"{% endif %}{% if mm.kind == "video" %} data-src-mobile="{{ mm.url }}"{% elif mm.kind == "image" %} data-no-mobile="1"{% endif %}
+      data-autoplay="{{ s.autoplay|yesno:'1,0' }}" data-loop="{{ s.loop|yesno:'1,0' }}"></video>
+    <button type="button" class="cine-media__toggle" data-cine-toggle aria-pressed="false" hidden>
+      <span class="i-pause">{% icon "pause" 16 "icon" "توقف ویدیو" %}</span><span class="i-play" hidden>{% icon "play" 16 "icon" "پخش ویدیو" %}</span>
+    </button>
+  {% endif %}
+  <div class="cine-media__shade" style="--ov:{{ s.overlay|default_if_none:40 }}" aria-hidden="true"></div>
+</div>
+{% endwith %}

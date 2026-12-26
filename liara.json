@@ -1,0 +1,9 @@
+{
+  "platform": "docker",
+  "app": "horshid",
+  "port": 8000,
+  "disks": [
+    { "name": "media", "mountTo": "/app/media" },
+    { "name": "private", "mountTo": "/app/private_media" }
+  ]
+}

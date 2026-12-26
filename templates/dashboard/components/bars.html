@@ -1,0 +1,2 @@
+<div class="bars" role="img" aria-label="نمودار میله‌ای روزانه">{% for p in series %}<span style="height:{{ p.pct }}%" title="{{ p.date|jdate }}: {{ p.count|fa_digits }}"></span>{% endfor %}</div>
+<div class="bars-axis"><span>{{ series.0.date|jdate }}</span><span>{{ series|last|get_item:"date"|jdate }}</span></div>

@@ -1,0 +1,36 @@
+{% extends "dashboard/base.html" %}
+{% load dashboard_tags %}
+{% block title %}{{ object }}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:'|add:crud.name|add:'_list' %}">{{ crud.title }}</a> / {{ object }}</div>
+<div class="page-head"><h1>{{ object }}</h1><span class="muted">{{ object.created_at|jdate:"time" }}</span></div>
+<div class="cols-main">
+  <div class="panel">
+    <h2>جزئیات</h2>
+    <ul class="list-plain">
+      {% if object.cooperation_type %}<li><span>نوع همکاری</span><span>{{ object.get_cooperation_type_display }}</span></li>{% endif %}
+      {% if object.company_name %}<li><span>شرکت</span><span>{{ object.company_name }}</span></li>{% endif %}
+      {% if object.position %}<li><span>موقعیت شغلی</span><span>{{ object.position }}</span></li>{% endif %}
+      <li><span>نام</span><span>{{ object.full_name }}</span></li>
+      <li><span>شماره تماس</span><span dir="ltr"><a href="tel:{{ object.phone }}">{{ object.phone }}</a></span></li>
+      {% if object.email %}<li><span>ایمیل</span><span><a href="mailto:{{ object.email }}">{{ object.email }}</a></span></li>{% endif %}
+      {% if object.city %}<li><span>شهر</span><span>{{ object.city }}</span></li>{% endif %}
+      {% if object.request_type %}<li><span>نوع درخواست</span><span>{{ object.get_request_type_display }}</span></li>{% endif %}
+      {% if object.product %}<li><span>محصول</span><span>{{ object.product }}</span></li>{% endif %}
+      {% if object.subject %}<li><span>موضوع</span><span>{{ object.subject }}</span></li>{% endif %}
+      <li><span>اعلان ایمیلی</span><span>{% if object.notification_sent %}ارسال شد{% else %}ارسال نشد{% endif %}</span></li>
+    </ul>
+    <h3 style="margin-top:1.2rem">متن</h3>
+    <p style="white-space:pre-line">{{ object.message|default:object.description }}</p>
+    {% if object.resume %}{% if request.user|can_do:"resume" %}<a class="btn btn-primary" href="{% url 'resume_download' object.pk %}">{% icon "download" 16 %} دانلود رزومه ({{ object.resume_original_name }})</a>{% else %}<p class="muted">برای دانلود رزومه مجوز لازم است.</p>{% endif %}{% endif %}
+  </div>
+  <aside>
+    <form class="panel" method="post" novalidate>{% csrf_token %}
+      <h2>رسیدگی</h2>
+      {% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}
+      {% if editable %}<button class="btn btn-primary" type="submit" name="save_continue">ذخیره</button>{% endif %}
+    </form>
+    {% if can_delete %}<div class="panel"><form method="post" action="{% url 'dashboard:'|add:crud.name|add:'_delete' object.pk %}" data-confirm="این مورد و داده‌های شخصی آن حذف شود؟">{% csrf_token %}<button class="btn btn-danger" type="submit">حذف</button></form></div>{% endif %}
+  </aside>
+</div>
+{% endblock %}

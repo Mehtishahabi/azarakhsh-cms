@@ -1,0 +1,39 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ asset.title }}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:media_library' %}">کتابخانه رسانه</a> / {{ asset.title }}</div>
+<div class="page-head"><h1>{{ asset.title }}</h1><a class="btn" href="{{ asset.url }}" target="_blank" rel="noopener">{% icon "external" 15 %} فایل اصلی</a></div>
+<div class="cols-main">
+  <div>
+    <div class="panel">
+      {% if asset.kind == "image" %}<img src="{{ asset.url }}" alt="{{ asset.alt_text }}" style="max-height:480px;margin-inline:auto;display:block;border-radius:10px">
+      {% elif asset.kind == "video" %}<video src="{{ asset.url }}" controls preload="metadata" style="width:100%;max-height:480px;border-radius:10px"{% if asset.poster %} poster="{{ asset.poster.url }}"{% endif %}></video>
+      {% else %}<p>{% icon "file" 40 %} <a href="{{ asset.url }}" target="_blank" rel="noopener">{{ asset.original_name }}</a></p>{% endif %}
+    </div>
+    <form class="panel" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+      <h2>اطلاعات رسانه</h2>
+      <div class="form-grid">{% for f in form %}{% if f.name != "poster" or asset.kind == "video" %}{% include "dashboard/components/field.html" %}{% endif %}{% endfor %}</div>
+      {% if can_edit %}<div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره</button></div>{% endif %}
+    </form>
+  </div>
+  <aside>
+    <div class="panel"><h2>مشخصات</h2><ul class="list-plain">
+      <li><span>نوع</span><span>{{ asset.get_kind_display }} <code>{{ asset.mime_type }}</code></span></li>
+      <li><span>حجم</span><span>{{ asset.size|filesizeformat }}</span></li>
+      {% if asset.width %}<li><span>ابعاد</span><span dir="ltr">{{ asset.width }}×{{ asset.height }}</span></li>{% endif %}
+      <li><span>نسخه WebP</span><span>{% if asset.webp_file %}دارد{% else %}—{% endif %}</span></li>
+      <li><span>نام فایل اصلی</span><span>{{ asset.original_name }}</span></li>
+      <li><span>آپلودکننده</span><span>{{ asset.uploaded_by.display_name|default:"—" }}</span></li>
+      <li><span>تاریخ</span><span>{{ asset.created_at|jdate:"time" }}</span></li>
+    </ul></div>
+    <div class="panel"><h2>محل‌های استفاده ({{ usages|length|fa_digits }})</h2>
+      <ul class="list-plain">{% for u in usages %}<li><span>{{ u.model }}: {{ u.object }}</span><span class="muted">{{ u.field }}</span></li>{% empty %}<li class="muted">این فایل در جایی استفاده نشده است.</li>{% endfor %}</ul>
+    </div>
+    {% if can_delete %}<div class="panel">
+      {% if usages %}<p class="muted">حذف فایل در حال استفاده باعث خالی شدن آن بخش‌ها می‌شود.</p>
+      <form method="post" action="{% url 'dashboard:media_delete' asset.pk %}" data-confirm="این فایل در {{ usages|length }} محل استفاده شده است. با وجود این حذف شود؟">{% csrf_token %}<input type="hidden" name="force" value="1"><button class="btn btn-danger" type="submit">حذف اجباری</button></form>
+      {% else %}<form method="post" action="{% url 'dashboard:media_delete' asset.pk %}" data-confirm="فایل حذف شود؟">{% csrf_token %}<button class="btn btn-danger" type="submit">{% icon "trash" 15 %} حذف فایل</button></form>{% endif %}
+    </div>{% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ title }}</h1></div>
+{% if tabs %}<nav class="tabs" aria-label="بخش‌های تنظیمات">{% for key, label in tabs %}<a href="{% url 'dashboard:site_settings' key %}"{% if key == active %} class="active" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>{% endif %}
+{% if active == "contact" or active == "company" %}<div class="alert alert-warning">فقط اطلاعات واقعی و تأییدشده شرکت را وارد کنید. فیلدهای خالی در سایت نمایش داده نمی‌شوند.</div>{% endif %}
+<form method="post" novalidate autocomplete="off">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="panel"><div class="form-grid">{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}</div></div>
+  {% if socials %}
+  <div class="panel">
+    <div class="panel-head"><h2>آیکون‌های شبکه‌های اجتماعی</h2></div>
+    <p class="muted">این آیکون‌ها در دسکتاپ کنار دکمه جست‌وجوی هدر (اگر «نمایش در هدر» فعال باشد) و در فوتر نمایش داده می‌شوند. اگر «آیکون سفارشی» انتخاب شود، به‌جای آیکون پیش‌فرض نمایش داده می‌شود (PNG یا WEBP مربعی و شفاف، حداقل ۶۴×۶۴). برای افزودن، ردیف خالی آخر را پر کنید.</p>
+    {{ socials.management_form }}
+    {% if socials.non_form_errors %}<div class="alert alert-error">{{ socials.non_form_errors|join:" " }}</div>{% endif %}
+    <div class="table-wrap"><table class="data social-table">
+      <thead><tr><th>نام</th><th>آیکون</th><th>آیکون سفارشی</th><th>آدرس</th><th>ترتیب</th><th>فعال</th><th>در هدر</th><th>حذف</th></tr></thead>
+      <tbody>{% for sf in socials %}<tr>
+        <td>{{ sf.id }}{{ sf.name }}{% for e in sf.name.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</td>
+        <td>{{ sf.icon }}</td>
+        <td class="social-table__custom">{{ sf.custom_icon }}</td>
+        <td>{{ sf.url }}{% for e in sf.url.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</td>
+        <td class="social-table__order">{{ sf.order }}</td>
+        <td>{{ sf.is_active }}</td>
+        <td>{{ sf.show_in_header }}</td>
+        <td>{% if sf.instance.pk %}{{ sf.DELETE }}{% endif %}</td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+  </div>
+  {% endif %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره تنظیمات</button></div>
+</form>
+{% endblock %}

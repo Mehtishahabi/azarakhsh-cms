@@ -1,0 +1,5 @@
+{% include "components/section_open.html" %}
+  <div class="container">{% include "components/section_head.html" %}
+    <div class="grid stagger" style="--cols:3">{% for it in s.items %}<figure class="quote" data-animate="fade-up"><blockquote>«{{ it.quote }}»</blockquote><figcaption>{% if it.image %}{% picture it.image %}{% endif %}<span>{{ it.name }}{% if it.role %}<br><small style="font-weight:400;color:var(--color-muted)">{{ it.role }}</small>{% endif %}</span></figcaption></figure>{% endfor %}</div>
+  </div>
+</section>

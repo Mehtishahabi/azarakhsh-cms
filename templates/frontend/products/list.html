@@ -1,0 +1,12 @@
+{% extends "frontend/base.html" %}
+{% load cms_tags %}
+{% block content %}
+{% page_hero category.name|default:"محصولات" sub=category.description obj=category listing="products" %}
+<section class="section"><div class="container">
+  {% if categories %}<nav class="chips" aria-label="دسته‌بندی محصولات"><a class="chip{% if not category %} active{% endif %}" href="{% url 'products:list' %}">همه</a>{% for c in categories %}<a class="chip{% if category.pk == c.pk %} active{% endif %}" href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% endfor %}</nav>{% endif %}
+  {% if page_obj.object_list %}
+  <div class="grid stagger" style="--cols:3">{% for p in page_obj %}<div data-animate="fade-up">{% include "components/product_card.html" %}</div>{% endfor %}</div>
+  {% include "components/pagination.html" %}
+  {% else %}<div class="empty-state">{% icon "box" 48 %}<p>محصولی در این بخش منتشر نشده است.</p></div>{% endif %}
+</div></section>
+{% endblock %}

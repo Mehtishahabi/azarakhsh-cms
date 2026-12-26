@@ -1,0 +1,16 @@
+{% extends "frontend/base.html" %}
+{% load cms_tags %}
+{% block content %}
+{% page_hero "جست‌وجو" listing="search" %}
+<section class="section"><div class="container" style="max-width:900px">
+  <form method="get" role="search" style="display:flex;gap:.6rem;margin-bottom:1.2rem"><label class="sr-only" for="sq">عبارت جست‌وجو</label><input id="sq" class="input-plain" type="search" name="q" value="{{ q }}" minlength="2" required placeholder="عبارت مورد نظر…">{% if type %}<input type="hidden" name="type" value="{{ type }}">{% endif %}<button class="btn btn-primary" type="submit">جست‌وجو</button></form>
+  {% if q %}
+  <nav class="chips" aria-label="فیلتر نوع محتوا"><a class="chip{% if not type %} active{% endif %}" href="?q={{ q|urlencode }}">همه</a>{% for key, label in types %}<a class="chip{% if type == key %} active{% endif %}" href="?q={{ q|urlencode }}&amp;type={{ key }}">{{ label }}</a>{% endfor %}</nav>
+  <p role="status">{{ total|fa_digits }} نتیجه برای «{{ q }}»</p>
+  {% for r in page_obj %}
+  <article style="padding:1.2rem 0;border-bottom:1px solid rgb(0 0 0 / .08)"><span class="badge">{{ r.type }}</span><h2 style="font-size:1.15rem;margin:.4rem 0"><a href="{{ r.url }}">{{ r.title }}</a></h2><p style="margin:0;color:var(--color-muted)">{{ r.summary }}</p></article>
+  {% empty %}<div class="empty-state">{% icon "search" 44 %}<p>نتیجه‌ای یافت نشد. عبارت دیگری را امتحان کنید.</p></div>{% endfor %}
+  {% include "components/pagination.html" %}
+  {% else %}<p>برای جست‌وجو حداقل دو حرف وارد کنید.</p>{% endif %}
+</div></section>
+{% endblock %}

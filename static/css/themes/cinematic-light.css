@@ -1,0 +1,76 @@
+/* «هورشید سینمایی» — light mode. Loaded after cinematic.css / cinematic-sections.css.
+   Keeps the cinematic layout (full-bleed media, big type, motion) on a light canvas.
+   Brand values come only from ThemeSettings CSS variables; neutrals are rgba of black/white. */
+.theme-cine { --cine-ink: var(--color-text); --cine-paper: var(--color-background); --cine-line: color-mix(in srgb, var(--color-text) 12%, transparent); }
+body.n3.theme-cine, .theme-cine .cine-main { background: var(--color-background); color: var(--color-text); }
+
+/* ---------- header: dark text on a light bar; over the home video it stays transparent + white */
+body.theme-cine:not(.cine-has-overlay-header) .cine-header { background: color-mix(in srgb, var(--color-background) 92%, transparent); color: var(--color-text);
+  border-bottom: 1px solid var(--cine-line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+body.theme-cine:not(.cine-has-overlay-header) .cine-logo--light { display: none; }
+body.theme-cine:not(.cine-has-overlay-header) .cine-logo--dark { display: inline-block; }
+body.theme-cine:not(.cine-has-overlay-header) .cine-header :focus-visible { outline-color: var(--color-text); }
+
+/* ---------- side menu: frosted white glass, dark text */
+.cine-menu__scrim { background: rgba(255, 255, 255, .35); }
+.cine-menu__panel { color: var(--color-text); border-color: var(--cine-line);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .86)); box-shadow: 0 30px 80px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .9); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .cine-menu__panel { background: var(--color-background); } }
+.theme-cine .cine-menu a.cine-menu__close { color: var(--color-text); background: var(--color-surface); border-color: var(--cine-line); }
+.cine-menu__close:hover { background: color-mix(in srgb, var(--color-text) 8%, var(--color-surface)); }
+.cine-menu__group { background: var(--color-surface); border-color: var(--cine-line); }
+.cine-menu__label { color: var(--color-muted); }
+.theme-cine .cine-menu a.cine-menu__link { color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.theme-cine .cine-menu a.cine-menu__link:hover, .theme-cine .cine-menu a.cine-menu__link:focus-visible,
+.theme-cine .cine-menu a.cine-menu__link[aria-current="page"] { color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 8%, transparent); }
+.cine-menu__search { border-color: var(--cine-line); background: var(--color-background); color: var(--color-text); }
+.cine-menu__search input { color: var(--color-text); }
+.cine-menu__search input::placeholder { color: var(--color-muted); }
+.cine-menu :focus-visible { outline-color: var(--color-primary); }
+.cine-menu__panel, .cine-menu__cards { scrollbar-color: rgba(0, 0, 0, .25) transparent; }
+.cine-menu__panel::-webkit-scrollbar-thumb, .cine-menu__cards::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .2); }
+
+/* ---------- light content sections (media sections — hero / frame / cta — keep white type over the image) */
+.cine-hero, .cine-frame-wrap { background: var(--color-background); }
+.cine-cards, .cine-models, .cine-signature { background: var(--color-background); color: var(--color-text); }
+.cine-heading { color: var(--color-text); }
+.cine-card__media, .cine-model { background: var(--color-surface); }
+.cine-card__sub { color: var(--color-muted); opacity: 1; }
+.cine-models__box { border-color: var(--cine-line); }
+.cine-s.cine-cards a.cine-underline { color: var(--color-text); }
+.cine-s.cine-cards a.cine-underline:hover { color: var(--color-primary); }
+.cine-cards .cine-pill:focus-visible, .cine-cards .cine-underline:focus-visible { outline-color: var(--color-primary); }
+.cine-frame + .cine-frame { border-top-color: transparent; }
+.cine-frame-wrap + .cine-frame-wrap { padding-top: 0; }
+.cine-split { background: var(--color-surface); }
+.cine-signature__text { color: var(--color-primary); }
+
+/* ---------- floating notice */
+.cine-notice { background: rgba(255, 255, 255, .96); color: var(--color-text); border-color: var(--cine-line); box-shadow: 0 10px 40px rgba(0, 0, 0, .12); }
+.cine-notice__close { color: var(--color-text); }
+.cine-s a.cine-notice__cta { color: var(--color-text); border-color: var(--color-text); }
+.cine-s a.cine-notice__cta:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-background); }
+
+/* ---------- footer: light surface */
+.cine-footer { background: var(--color-surface); color: var(--color-text); border-top: 1px solid var(--cine-line); }
+.cine-footer__about { color: var(--color-muted); }
+.cine-footer__head { color: var(--color-muted); }
+.cine-footer__contact li a, .cine-footer__contact li > span { color: var(--color-text); }
+.cine-footer__socials a { border-color: var(--cine-line); }
+.theme-cine .cine-footer__socials a:hover { background: var(--color-primary); color: var(--color-background); }
+.cine-footer__bottom { border-top-color: var(--cine-line); }
+.cine-footer__legal { color: var(--color-muted); }
+.cine-footer__giant { color: color-mix(in srgb, var(--color-primary) 7%, transparent); }
+.cine-footer :focus-visible { outline-color: var(--color-primary); }
+
+/* ---------- button contrast (base `body.n3.theme-cine a { color: inherit }` would turn solid buttons white-on-white) */
+body.theme-cine .cine-s a.cine-pill--solid, body.theme-cine .cine-s a.cine-btn:not(.cine-btn--ghost) { color: var(--color-text); }
+body.theme-cine .cine-s a.cine-pill--solid:hover { color: #fff; }
+body.theme-cine .cine-s a.cine-btn:not(.cine-btn--ghost):hover { color: var(--color-text); }
+
+
+/* signature artwork is white: keep this one band dark (as in the original) so it stays visible */
+.cine-s.cine-signature { background: var(--color-text); color: #fff; padding-block: clamp(3rem, 6vw, 5rem); }
+.cine-s.cine-signature .cine-heading { color: #fff; }
+.cine-s.cine-signature .cine-signature__text { color: #fff; }
+.cine-models { padding-bottom: clamp(3rem, 6vw, 5rem); }

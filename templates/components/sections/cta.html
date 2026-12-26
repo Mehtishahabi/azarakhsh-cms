@@ -1,0 +1,9 @@
+{% include "components/section_open.html" %}
+  <div class="container"><div class="cta-box"{% if style.animation != 'none' %} data-animate="zoom"{% endif %}>
+    {% if s.background_media %}<div class="hero-media">{% include "components/media.html" with m=s.background_media poster=s.poster %}</div>{% endif %}
+    {% if s.eyebrow %}<p class="eyebrow">{{ s.eyebrow }}</p>{% endif %}
+    {% if s.title %}<h2>{{ s.title }}</h2>{% endif %}
+    {% if s.subtitle %}<p class="lead" style="color:inherit">{{ s.subtitle }}</p>{% endif %}
+    <div class="actions">{% if s.cta_text and s.cta_link %}<a class="btn btn-gold" href="{{ s.cta_link }}">{{ s.cta_text }}</a>{% endif %}{% if s.cta2_text and s.cta2_link %}<a class="btn btn-outline" href="{{ s.cta2_link }}">{{ s.cta2_text }}</a>{% endif %}</div>
+  </div></div>
+</section>

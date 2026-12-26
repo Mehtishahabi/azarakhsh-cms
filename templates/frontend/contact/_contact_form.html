@@ -1,0 +1,5 @@
+<form method="post" action="{% url 'contacts:contact' %}" novalidate>
+  {% include "components/form_fields.html" %}
+  {% if return_to %}<input type="hidden" name="return_to" value="{{ return_to }}">{% endif %}
+  <button class="btn btn-primary" type="submit" style="margin-top:1.2rem">ارسال پیام {% icon "arrow-left" 18 %}</button>
+</form>

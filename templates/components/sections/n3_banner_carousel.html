@@ -1,0 +1,32 @@
+{% include "components/n3_open.html" %}
+  <div class="n3-container">
+    <div class="n3-banner-carousel{% if s.reverse %} n3-banner-carousel--reverse{% endif %} n3-text-{{ s.text_align|default:'auto' }}" data-banner-carousel aria-roledescription="carousel" aria-live="polite">
+      <div class="n3-banner-carousel__wrapper">
+        <ul class="n3-banner-carousel__content">
+          {% for it in s.items %}
+          <li class="n3-banner-carousel__item" data-index="{{ forloop.counter0 }}">
+            <div class="n3-card-banner">
+              <div class="n3-card-banner__content">
+                <h3 class="n3-h4-title n3-card-banner__title" dir="auto">{{ it.title }}</h3>
+                {% if it.text %}<div class="n3-card-banner__text" dir="auto"><p>{{ it.text|linebreaksbr }}</p></div>{% endif %}
+              </div>
+              <div class="n3-card-banner__cta">{% include "components/n3_button.html" with text=it.cta_text link=it.cta_link %}</div>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if s.items|length > 1 %}
+        <button type="button" class="n3-round-btn n3-banner-carousel__next" data-next>{% icon "chevron-left" 30 "icon" "بعدی" %}</button>
+        <button type="button" class="n3-round-btn n3-banner-carousel__prev" data-prev>{% icon "chevron-right" 30 "icon" "قبلی" %}</button>
+        {% endif %}
+      </div>
+      <div class="n3-banner-carousel__background">
+        {% for it in s.items %}
+        <div class="n3-banner-carousel__slide{% if forloop.first %} is-active{% endif %}">
+          {% include "components/n3_media.html" with m=it.image mobile=it.mobile_image %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+{% if articles or preview %}
+{% include "components/section_open.html" %}
+  <div class="container{% if s.layout == 'carousel' %} carousel{% endif %}"{% if s.layout == 'carousel' %} data-carousel{% endif %}>
+    <div class="head-row">{% include "components/section_head.html" %}{% if s.layout == 'carousel' %}<div class="carousel-nav"><button type="button" data-prev>{% icon "chevron-right" 20 "icon" "قبلی" %}</button><button type="button" data-next>{% icon "chevron-left" 20 "icon" "بعدی" %}</button></div>{% endif %}</div>
+    <div class="{% if s.layout == 'carousel' %}carousel-track{% else %}grid{% endif %}">{% for a in articles %}{% include "components/article_card.html" %}{% empty %}<p>مقاله‌ای منتشر نشده است.</p>{% endfor %}</div>
+    {% if s.cta_text and s.cta_link %}<div class="section-foot"><a class="btn btn-outline" href="{{ s.cta_link }}">{{ s.cta_text }}</a></div>{% endif %}
+  </div>
+</section>
+{% endif %}

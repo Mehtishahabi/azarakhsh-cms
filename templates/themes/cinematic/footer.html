@@ -1,0 +1,47 @@
+<footer class="cine-footer">
+  <div class="cine-footer__inner cine-indent">
+    <div class="cine-footer__top">
+      <div class="cine-footer__brand">
+        <a href="/" class="cine-footer__logo" aria-label="{{ site.site_name_fa }}">
+          {% if site.footer_logo %}<img src="{{ site.footer_logo.url }}" alt="{{ site.site_name_fa }}" loading="lazy">{% elif site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.site_name_fa }}" loading="lazy">{% elif site.logo_light %}<img src="{{ site.logo_light.url }}" alt="{{ site.site_name_fa }}" loading="lazy">{% else %}<span>{{ site.site_name_fa }}</span>{% endif %}
+        </a>
+        {% if site.footer_about %}<p class="cine-footer__about"><span dir="auto">{{ site.footer_about|linebreaksbr }}</span></p>{% elif site.tagline %}<p class="cine-footer__about"><span dir="auto">{{ site.tagline }}</span></p>{% endif %}
+        {% if site.footer_show_social and social_links %}
+        <ul class="cine-footer__socials" aria-label="شبکه‌های اجتماعی">{% for s in social_links %}<li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" title="{{ s.name }}">{% if s.custom_icon %}<img src="{{ s.custom_icon.file.url }}" alt="{{ s.name }}" width="20" height="20" loading="lazy">{% else %}{% icon s.icon 20 "icon" s.name %}{% endif %}</a></li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+      {% if site.footer_show_menu and menus.footer %}
+      <nav class="cine-footer__cols" aria-label="منوی فوتر">
+        {% for item in menus.footer %}{% if item.children_list %}
+        <div class="cine-footer__col">
+          <p class="cine-footer__head"><span dir="auto">{{ item.title }}</span></p>
+          <ul>{% for c in item.children_list %}<li><a href="{{ c.get_url }}"><span dir="auto">{{ c.title }}</span></a></li>{% endfor %}</ul>
+        </div>
+        {% endif %}{% endfor %}
+        <div class="cine-footer__col cine-footer__col--flat">
+          <p class="cine-footer__head">دسترسی سریع</p>
+          <ul>{% for item in menus.footer %}{% if not item.children_list %}<li><a href="{{ item.get_url }}"><span dir="auto">{{ item.title }}</span></a></li>{% endif %}{% endfor %}</ul>
+        </div>
+      </nav>
+      {% endif %}
+      {% if site.footer_show_contact %}{% if site.phone or site.mobile or site.email or site.office_address or site.working_hours %}
+      <div class="cine-footer__col cine-footer__contact">
+        <p class="cine-footer__head">ارتباط با ما</p>
+        <ul>
+          {% if site.phone %}<li><a href="tel:{{ site.phone }}">{% icon "phone" 16 %}<span dir="ltr">{{ site.phone|fa_digits }}</span></a></li>{% endif %}
+          {% if site.mobile %}<li><a href="tel:{{ site.mobile }}">{% icon "phone" 16 %}<span dir="ltr">{{ site.mobile|fa_digits }}</span></a></li>{% endif %}
+          {% if site.email %}<li><a href="mailto:{{ site.email }}">{% icon "mail" 16 %}<span dir="ltr">{{ site.email }}</span></a></li>{% endif %}
+          {% if site.office_address %}<li><span>{% icon "pin" 16 %}<span dir="auto">{{ site.office_address }}</span></span></li>{% endif %}
+          {% if site.working_hours %}<li><span>{% icon "clock" 16 %}<span dir="auto">{{ site.working_hours }}</span></span></li>{% endif %}
+        </ul>
+      </div>
+      {% endif %}{% endif %}
+    </div>
+    <div class="cine-footer__bottom">
+      <p class="cine-footer__copy"><span dir="auto">© {{ site.copyright_html }}</span></p>
+      {% if menus.legal %}<ul class="cine-footer__legal">{% for item in menus.legal %}<li><a href="{{ item.get_url }}"><span dir="auto">{{ item.title }}</span></a></li>{% endfor %}</ul>{% endif %}
+      {% if site.show_developer_credit %}<p class="cine-footer__credit"><a href="{{ site.developer_credit_url }}" target="_blank" rel="noopener">{{ site.developer_credit_text }}</a></p>{% endif %}
+    </div>
+  </div>
+  <p class="cine-footer__giant" aria-hidden="true">{{ site.site_name_en|default:site.site_name_fa }}</p>
+</footer>

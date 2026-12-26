@@ -1,0 +1,12 @@
+{% extends "frontend/base.html" %}
+{% load cms_tags %}
+{% block content %}
+{% page_hero "همکاری با ما" listing="cooperation" %}
+<section class="section"><div class="container" style="max-width:860px">
+  <p class="lead">برای همکاری به‌عنوان تأمین‌کننده، نماینده، مشتری صنعتی یا سرمایه‌گذار، فرم زیر را تکمیل کنید.</p>
+  <form method="post" novalidate>
+    {% include "components/form_fields.html" %}
+    <button class="btn btn-primary" type="submit" style="margin-top:1.2rem">ثبت درخواست</button>
+  </form>
+</div></section>
+{% endblock %}

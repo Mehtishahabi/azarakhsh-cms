@@ -1,0 +1,1 @@
+{% if seo.breadcrumbs %}<nav class="breadcrumbs" aria-label="مسیر صفحه"><ol>{% for name, url in seo.breadcrumbs %}<li>{% if forloop.last %}<span aria-current="page"><bdi>{{ name }}</bdi></span>{% else %}<a href="{{ url }}"><bdi>{{ name }}</bdi></a>{% endif %}</li>{% endfor %}</ol></nav>{% endif %}

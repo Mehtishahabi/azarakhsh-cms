@@ -1,0 +1,11 @@
+{% extends "frontend/base.html" %}
+{% load cms_tags %}
+{% block content %}
+{% page_hero "پروژه‌ها و فعالیت‌ها" listing="projects" %}
+<section class="section"><div class="container">
+  {% if page_obj.object_list %}<div class="grid stagger" style="--cols:3">{% for p in page_obj %}
+  <article class="card" data-animate="fade-up"><div class="card-media">{% include "components/media.html" with m=p.cover %}</div><div class="card-body"><h2 style="font-size:1.15rem;margin:0"><a class="stretched" href="{{ p.get_absolute_url }}" style="color:inherit;text-decoration:none">{{ p.title }}</a></h2>{% if p.location or p.year %}<div class="meta-row" style="margin:0">{{ p.location }} {{ p.year|fa_digits }}</div>{% endif %}{% if p.summary %}<p>{{ p.summary|truncatewords:20 }}</p>{% endif %}</div></article>
+  {% endfor %}</div>{% include "components/pagination.html" %}
+  {% else %}<div class="empty-state"><p>پروژه‌ای منتشر نشده است.</p></div>{% endif %}
+</div></section>
+{% endblock %}

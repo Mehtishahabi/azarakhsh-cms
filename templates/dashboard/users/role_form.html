@@ -1,0 +1,23 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ role.title|default:"نقش جدید" }}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:roles' %}">نقش‌ها</a> / {{ role.title|default:"جدید" }}</div>
+<div class="page-head"><h1>{{ role.title|default:"نقش جدید" }}</h1>
+{% if role and not role.is_system %}<form method="post" action="{% url 'dashboard:role_delete' role.pk %}" data-confirm="نقش حذف شود؟ کاربران این نقش مجوزهای آن را از دست می‌دهند.">{% csrf_token %}<button class="btn btn-danger" type="submit">حذف نقش</button></form>{% endif %}</div>
+<form method="post" novalidate>{% csrf_token %}
+  <div class="panel"><div class="form-grid">{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}</div></div>
+  <div class="panel">
+    <h2>مجوزهای ماژول‌ها</h2>
+    {% if not request.user.is_superuser %}<p class="muted">فقط مجوزهایی که خودتان دارید قابل اعطا هستند.</p>{% endif %}
+    <div class="table-wrap"><table class="matrix"><thead><tr><th>ماژول</th><th>مشاهده</th><th>ایجاد</th><th>ویرایش</th><th>حذف</th><th>انتشار</th><th>لغو انتشار</th><th>تأیید</th><th>خروجی</th></tr></thead><tbody>
+    {% for row in matrix %}<tr><td>{{ row.label }}</td>
+      {% for cell in row.cells %}<td>{% if cell %}<label class="sr-only" for="p-{{ cell.0 }}">{{ row.label }} - {{ cell.1 }}</label><input type="checkbox" id="p-{{ cell.0 }}" name="perms" value="{{ cell.0 }}"{% if cell.0 in selected %} checked{% endif %}>{% else %}<span class="muted">—</span>{% endif %}</td>{% endfor %}
+    </tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+  <div class="panel"><h2>مجوزهای تنظیمات و ویژه</h2><div class="checks"><div>
+    {% for key, label in settings_perms.items %}{% with k="settings:"|add:key %}<label class="check-row"><input type="checkbox" name="perms" value="{{ k }}"{% if k in selected %} checked{% endif %}> {{ label }}</label>{% endwith %}{% endfor %}
+  </div></div></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره نقش</button><a class="btn" href="{% url 'dashboard:roles' %}">انصراف</a></div>
+</form>
+{% endblock %}

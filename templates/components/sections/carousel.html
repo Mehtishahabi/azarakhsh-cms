@@ -1,0 +1,14 @@
+{% include "components/section_open.html" %}
+  <div class="container carousel" data-carousel>
+    <div class="head-row">{% include "components/section_head.html" %}
+      <div class="carousel-nav"><button type="button" data-prev>{% icon "chevron-right" 20 "icon" "قبلی" %}</button><button type="button" data-next>{% icon "chevron-left" 20 "icon" "بعدی" %}</button></div></div>
+    <div class="carousel-track" style="--card-w:{% if s.ratio == '9/16' %}22%{% else %}30%{% endif %}">
+      {% for it in s.items %}{% if it.media %}
+      {% if it.link %}<a href="{{ it.link }}" class="media-card">{% else %}<div class="media-card">{% endif %}
+        <div class="ratio" style="aspect-ratio:{{ s.ratio|default:'4/5' }}">{% include "components/media.html" with m=it.media poster=it.poster %}</div>
+        {% if it.title or it.caption %}<div class="mc-body">{% if it.title %}<h3>{{ it.title }}</h3>{% endif %}{% if it.caption %}<p style="margin:0;font-size:.9rem">{{ it.caption }}</p>{% endif %}</div>{% endif %}
+      {% if it.link %}</a>{% else %}</div>{% endif %}
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>

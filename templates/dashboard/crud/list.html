@@ -1,0 +1,53 @@
+{% extends "dashboard/base.html" %}
+{% load dashboard_tags %}
+{% block title %}{{ crud.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ crud.title }}</h1>
+  <div class="actions">
+    {% if can_export %}<a class="btn" href="{% url 'dashboard:'|add:crud.name|add:'_export' %}?{{ query }}">{% icon "download" 16 %} خروجی CSV</a>{% endif %}
+    {% if can_create %}<a class="btn btn-primary" href="{% url 'dashboard:'|add:crud.name|add:'_create' %}">{% icon "plus" 16 %} افزودن {{ crud.title_singular }}</a>{% endif %}
+  </div>
+</div>
+<div class="panel">
+  <form class="filters" method="get" role="search">
+    {% if crud.search_fields %}<label class="sr-only" for="q">جست‌وجو</label><input id="q" class="input" type="search" name="q" value="{{ request.GET.q }}" placeholder="جست‌وجو…">{% endif %}
+    {% for param, label, choices, lookup in filters %}
+    <label class="sr-only" for="f-{{ param }}">{{ label }}</label>
+    <select id="f-{{ param }}" class="input" name="{{ param }}"><option value="">{{ label }}: همه</option>{% for v, l in choices %}<option value="{{ v }}"{% if request.GET|get_item:param == v|stringformat:"s" %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    {% endfor %}
+    <button class="btn" type="submit" data-no-loading>اعمال</button>
+    {% if request.GET %}<a class="btn" href="?">پاک کردن فیلترها</a>{% endif %}
+  </form>
+  {% if rows %}
+  <div class="table-wrap"><table class="data">
+    <thead><tr>{% for c in crud.columns %}<th scope="col">{{ c.label }}</th>{% endfor %}<th scope="col"><span class="sr-only">عملیات</span></th></tr></thead>
+    <tbody>
+    {% for obj, cells in rows %}
+      <tr>
+        {% for c, v in cells %}<td>
+          {% if c.kind == "thumb" %}{% if v and v.thumb_url %}<img class="thumb" src="{{ v.thumb_url }}" alt="">{% else %}<span class="thumb" style="display:inline-block"></span>{% endif %}
+          {% elif c.kind == "status" %}{% status_badge v %}{% if obj.is_scheduled %} <span class="status st-approved">زمان‌بندی‌شده</span>{% endif %}{% if obj.has_unpublished_changes and v == "published" %} <span class="status st-pending">تغییرات منتشرنشده</span>{% endif %}
+          {% elif c.kind == "bool" %}{% if v %}<span class="yes">{% icon "check" 18 "icon" "بله" %}</span>{% else %}<span class="no">—</span>{% endif %}
+          {% elif c.kind == "date" %}{{ v|jdate }}
+          {% elif c.kind == "datetime" %}{{ v|jdate:"time" }}
+          {% elif c.kind == "code" %}<code>{{ v|default:"—" }}</code>
+          {% elif c.link %}<a href="{% url 'dashboard:'|add:crud.name|add:'_edit' obj.pk %}"><strong>{{ v|default:"—" }}</strong></a>
+          {% else %}{{ v|default:"—" }}{% endif %}
+        </td>{% endfor %}
+        <td><div class="actions" style="justify-content:flex-end">
+          {% if crud.name == "pages" %}<a class="btn btn-sm" href="{% url 'dashboard:page_builder' obj.pk %}">{% icon "layers" 15 %} صفحه‌ساز</a>{% endif %}
+          {% if obj.get_absolute_url and obj.is_live %}<a class="btn btn-sm btn-icon" href="{{ obj.get_absolute_url }}" target="_blank" rel="noopener">{% icon "eye" 15 "icon" "مشاهده" %}</a>{% endif %}
+          <a class="btn btn-sm" href="{% url 'dashboard:'|add:crud.name|add:'_edit' obj.pk %}">{% if can_edit %}ویرایش{% else %}مشاهده{% endif %}</a>
+          {% if can_delete %}<form class="inline" method="post" action="{% url 'dashboard:'|add:crud.name|add:'_delete' obj.pk %}" data-confirm="«{{ obj }}» حذف شود؟ این عملیات قابل بازگشت نیست.">{% csrf_token %}<button class="btn btn-sm btn-danger btn-icon" type="submit">{% icon "trash" 15 "icon" "حذف" %}</button></form>{% endif %}
+        </div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% include "dashboard/components/pagination.html" %}
+  {% else %}
+  <div class="empty">{% icon "inbox" 40 %}<p>موردی یافت نشد.</p>{% if can_create %}<a class="btn btn-primary" href="{% url 'dashboard:'|add:crud.name|add:'_create' %}">افزودن {{ crud.title_singular }}</a>{% endif %}</div>
+  {% endif %}
+</div>
+{% endblock %}

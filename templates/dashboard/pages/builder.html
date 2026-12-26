@@ -1,0 +1,59 @@
+{% extends "dashboard/base.html" %}
+{% load dashboard_tags %}
+{% block title %}صفحه‌ساز: {{ page.title }}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:pages_list' %}">صفحات</a> / <a href="{% url 'dashboard:pages_edit' page.pk %}">{{ page.title }}</a> / صفحه‌ساز</div>
+<div class="page-head">
+  <div><h1>صفحه‌ساز: {{ page.title }}</h1><span class="muted"><code>{{ page.path }}</code></span> {% status_badge page.status %}{% if page.has_unpublished_changes %} <span class="status st-pending">تغییرات منتشرنشده</span>{% endif %}</div>
+  <div class="actions">
+    <a class="btn" href="{% url 'dashboard:pages_edit' page.pk %}">{% icon "settings" 16 %} تنظیمات و سئو</a>
+    <a class="btn" href="{% url 'dashboard:page_preview_frame' page.pk %}">{% icon "eye" 16 %} پیش‌نمایش (دسکتاپ/تبلت/موبایل)</a>
+    {% if request.user|can_do:"pages:publish" %}<form class="inline" method="post" action="{% url 'dashboard:pages_transition' page.pk 'publish' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="btn btn-primary" type="submit"{% if page.status == 'published' and not page.has_unpublished_changes %} disabled{% endif %}>{% icon "check" 16 %} انتشار</button></form>
+    {% elif page.status == 'draft' and can_edit %}<form class="inline" method="post" action="{% url 'dashboard:pages_transition' page.pk 'submit' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="btn btn-primary" type="submit">ارسال برای بررسی</button></form>{% endif %}
+  </div>
+</div>
+<div class="cols-main">
+  <div class="panel">
+    <div class="panel-head"><h2>بخش‌های صفحه</h2><span class="muted">برای جابه‌جایی بکشید یا از دکمه‌های بالا/پایین استفاده کنید.</span></div>
+    {% if sections %}
+    <ol class="sortable"{% if can_edit %} data-sortable="{% url 'dashboard:section_reorder' page.pk %}"{% endif %}>
+      {% for s in sections %}
+      <li data-id="{{ s.pk }}" class="{% if not s.is_active %}inactive{% endif %}">
+        {% if can_edit %}<button type="button" class="handle" aria-label="جابه‌جایی">{% icon "grip" 18 %}</button>{% endif %}
+        <div class="meta"><strong>{{ s.admin_name }}</strong><small>{{ s.get_section_type_display }}{% if not s.is_active %} — غیرفعال{% endif %}{% if s.hide_on_mobile %} — مخفی در موبایل{% endif %}</small></div>
+        <div class="actions">
+          {% if can_edit %}
+          <button type="button" class="btn btn-sm btn-icon" data-move="up" aria-label="انتقال به بالا">↑</button>
+          <button type="button" class="btn btn-sm btn-icon" data-move="down" aria-label="انتقال به پایین">↓</button>
+          {% endif %}
+          <a class="btn btn-sm" href="{% url 'dashboard:section_edit' page.pk s.pk %}">{% icon "edit" 15 %} {% if can_edit %}ویرایش{% else %}مشاهده{% endif %}</a>
+          {% if can_edit %}
+          <form class="inline" method="post" action="{% url 'dashboard:section_action' page.pk s.pk 'toggle' %}">{% csrf_token %}<button class="btn btn-sm btn-icon" type="submit">{% if s.is_active %}{% icon "eye-off" 15 "icon" "غیرفعال کردن" %}{% else %}{% icon "eye" 15 "icon" "فعال کردن" %}{% endif %}</button></form>
+          <form class="inline" method="post" action="{% url 'dashboard:section_action' page.pk s.pk 'duplicate' %}">{% csrf_token %}<button class="btn btn-sm btn-icon" type="submit">{% icon "copy" 15 "icon" "کپی" %}</button></form>
+          <form class="inline" method="post" action="{% url 'dashboard:section_action' page.pk s.pk 'delete' %}" data-confirm="بخش «{{ s.admin_name }}» حذف شود؟">{% csrf_token %}<button class="btn btn-sm btn-danger btn-icon" type="submit">{% icon "trash" 15 "icon" "حذف" %}</button></form>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}<div class="empty">این صفحه هنوز بخشی ندارد. از ستون کناری یک بخش اضافه کنید.</div>{% endif %}
+  </div>
+  <aside>
+    {% if can_edit %}
+    <div class="panel">
+      <h2>افزودن بخش</h2>
+      <form method="post" action="{% url 'dashboard:section_add' page.pk %}">{% csrf_token %}
+        {% for group, types in groups.items %}
+        <h3 style="margin-top:.8rem">{{ group }}</h3>
+        <div class="type-grid">{% for t in types %}<button type="submit" name="section_type" value="{{ t.key }}">{{ t.label }}{% if t.description %}<small>{{ t.description }}</small>{% endif %}</button>{% endfor %}</div>
+        {% endfor %}
+      </form>
+    </div>
+    {% endif %}
+    <div class="panel">
+      <h2>تاریخچه نسخه‌ها</h2>
+      <ul class="list-plain">{% for r in revisions %}<li><span><a href="{% url 'dashboard:revision_detail' page.pk r.pk %}">{{ r.note|default:"نسخه" }}</a><br><small class="muted">{{ r.created_by.display_name|default:"سیستم" }}</small></span><span class="muted">{{ r.created_at|jdate:"time" }}</span></li>{% empty %}<li class="muted">نسخه‌ای ثبت نشده است.</li>{% endfor %}</ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

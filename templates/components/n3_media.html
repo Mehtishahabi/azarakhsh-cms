@@ -1,0 +1,5 @@
+{% comment %}Desktop/mobile media pair (image or video). Params: m, mobile, poster, loop_class{% endcomment %}
+<div class="n3-media">
+  {% if mobile %}<div class="n3-media__mobile">{% include "components/n3_media_one.html" with a=mobile %}</div>{% endif %}
+  <div class="n3-media__desktop{% if not mobile %} n3-media__all{% endif %}">{% include "components/n3_media_one.html" with a=m %}</div>
+</div>

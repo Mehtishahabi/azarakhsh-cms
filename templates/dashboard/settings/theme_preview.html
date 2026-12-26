@@ -1,0 +1,20 @@
+{% extends "dashboard/base.html" %}
+{% block title %}پیش‌نمایش قالب {{ theme_def.label }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>پیش‌نمایش قالب: {{ theme_def.label }}</h1><a class="btn" href="{% url 'dashboard:theme' %}">بازگشت به تنظیمات ظاهر</a></div>
+<div class="alert alert-info">این پیش‌نمایش فقط برای شما نمایش داده می‌شود؛ بازدیدکنندگان همچنان قالب فعال فعلی را می‌بینند.{% if draft %} محتوای نمایش‌داده‌شده نسخه <strong>پیش‌نویس</strong> صفحه اصلی است.{% endif %}</div>
+<div class="device-bar" role="group" aria-label="صفحه و نسخه">
+  {% for t, label in targets %}<a class="btn{% if t == target %} btn-primary{% endif %}" href="?target={{ t }}{% if draft %}&draft=1{% endif %}" {% if t == target %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  {% if can_draft and target == "home" %}<a class="btn" href="?target=home{% if not draft %}&draft=1{% endif %}">{% if draft %}نمایش نسخه منتشرشده{% else %}نمایش پیش‌نویس صفحه اصلی (رسانه‌های انتخابی پیش از انتشار){% endif %}</a>{% endif %}
+</div>
+<div class="device-bar" role="group" aria-label="اندازه نمایش">
+  <button type="button" class="btn" data-device="100%" aria-pressed="true">دسکتاپ</button>
+  <button type="button" class="btn" data-device="768px" aria-pressed="false">تبلت</button>
+  <button type="button" class="btn" data-device="390px" aria-pressed="false">موبایل</button>
+  <a class="btn" href="{{ src }}" target="_blank" rel="noopener">تب جدید</a>
+  {% if key != active %}
+  <form method="post" action="{% url 'dashboard:theme_activate' %}" data-confirm="قالب «{{ theme_def.label }}» برای همه بازدیدکنندگان فعال شود؟" style="display:inline">{% csrf_token %}<input type="hidden" name="theme" value="{{ key }}"><button class="btn btn-primary" type="submit">فعال‌سازی این قالب</button></form>
+  {% else %}<span class="status st-published">این قالب فعال است</span>{% endif %}
+</div>
+<div class="device-frame" style="width:100%"><iframe src="{{ src }}" title="پیش‌نمایش قالب"></iframe></div>
+{% endblock %}

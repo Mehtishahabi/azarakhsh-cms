@@ -1,0 +1,8 @@
+{% extends "dashboard/crud/form.html" %}
+{% block head_actions %}{% if object %}<a class="btn btn-primary btn-sm" href="{% url 'dashboard:page_builder' object.pk %}">{% icon "layers" 15 %} صفحه‌ساز (بخش‌ها)</a><a class="btn btn-sm" href="{% url 'dashboard:page_preview_frame' object.pk %}">پیش‌نمایش</a>{% endif %}{% endblock %}
+{% block before_form %}
+{% if request.session.redirect_suggestion %}{% with s=request.session.redirect_suggestion %}
+<div class="alert alert-warning">آدرس صفحه از <code>{{ s.old }}</code> به <code>{{ s.new }}</code> تغییر کرد. <a href="{% url 'dashboard:redirects_create' %}?old_path={{ s.old|urlencode }}&amp;new_url={{ s.new|urlencode }}">ساخت ریدایرکت ۳۰۱</a></div>
+{% endwith %}{% endif %}
+{% if object.has_unpublished_changes and object.status == "published" %}<div class="alert alert-info">این صفحه تغییرات منتشرنشده دارد. نسخه عمومی تا انتشار مجدد تغییر نمی‌کند.</div>{% endif %}
+{% endblock %}

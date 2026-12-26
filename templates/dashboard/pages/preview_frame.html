@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% block title %}پیش‌نمایش {{ page.title }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>پیش‌نمایش: {{ page.title }}</h1><a class="btn" href="{% url 'dashboard:page_builder' page.pk %}">بازگشت به صفحه‌ساز</a></div>
+<div class="device-bar" role="group" aria-label="اندازه نمایش">
+  <button type="button" class="btn" data-device="100%" aria-pressed="true">دسکتاپ</button>
+  <button type="button" class="btn" data-device="820px" aria-pressed="false">تبلت</button>
+  <button type="button" class="btn" data-device="390px" aria-pressed="false">موبایل</button>
+  <a class="btn" href="{{ src }}" target="_blank" rel="noopener">تب جدید</a>
+</div>
+<div class="device-frame" style="width:100%"><iframe src="{{ src }}" title="پیش‌نمایش صفحه"></iframe></div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% include "components/font_face.html" with fam=s.d_title_font %}{% include "components/font_face.html" with fam=s.d_text_font %}<section class="cine-s cine-split side-{{ s.media_side|default:'end' }}{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}"{% if style.anchor %} id="{{ style.anchor }}"{% endif %} style="{% cine_vars s %}" data-section="{{ section_id }}">
+  <div class="cine-wrap cine-split__grid">
+    <div class="cine-split__media" style="--ratio:{{ s.ratio|default:'4/5' }}" data-cine-reveal>
+      {% include "themes/cinematic/media.html" with eager=False %}
+    </div>
+    <div class="cine-split__text" data-cine-reveal>
+      {% if s.eyebrow %}<p class="cine-eyebrow"><span dir="auto">{{ s.eyebrow }}</span></p>{% endif %}
+      {% if s.title %}<h2 class="cine-title"><span dir="auto">{{ s.title }}</span></h2>{% endif %}
+      {% if s.subtitle %}<p class="cine-lead"><span dir="auto">{{ s.subtitle }}</span></p>{% endif %}
+      {% if s.body %}<p class="cine-body"><span dir="auto">{{ s.body|linebreaksbr }}</span></p>{% endif %}
+      {% if s.cta_text and s.cta_link %}<a class="cine-link" href="{{ s.cta_link }}"><span dir="auto">{{ s.cta_text }}</span>{% icon "arrow-left" 18 "icon flip-rtl" %}</a>{% endif %}
+    </div>
+  </div>
+</section>

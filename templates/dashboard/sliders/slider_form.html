@@ -1,0 +1,25 @@
+{% extends "dashboard/crud/form.html" %}
+{% block extra_panels %}
+{% if object %}
+<div class="panel">
+  <div class="panel-head"><h2>اسلایدها</h2>{% if editable %}<a class="btn btn-primary btn-sm" href="{% url 'dashboard:slide_create' object.pk %}">{% icon "plus" 15 %} افزودن اسلاید</a>{% endif %}</div>
+  {% with slides=object.slides.all %}
+  {% if slides %}
+  <ol class="sortable"{% if editable %} data-sortable="{% url 'dashboard:slide_reorder' object.pk %}"{% endif %}>
+    {% for sl in slides %}
+    <li data-id="{{ sl.pk }}" class="{% if not sl.is_published %}inactive{% endif %}">
+      {% if editable %}<button type="button" class="handle" aria-label="جابه‌جایی">{% icon "grip" 18 %}</button>{% endif %}
+      <span class="picker"><span class="preview">{% if sl.media and sl.media.thumb_url %}<img src="{{ sl.media.thumb_url }}" alt="">{% elif sl.poster %}<img src="{{ sl.poster.thumb_url }}" alt="">{% else %}<span>{{ sl.get_media_type_display }}</span>{% endif %}<span class="badge-kind">{{ sl.get_media_type_display }}</span></span></span>
+      <div class="meta"><strong>{{ sl.title|default:"(بدون عنوان)" }}</strong><small>{% if sl.tab_label %}تب: {{ sl.tab_label }} — {% endif %}{% if sl.is_published %}منتشرشده{% else %}پیش‌نویس{% endif %}{% if not sl.media %} — <span style="color:var(--d-danger)">فایل رسانه انتخاب نشده</span>{% endif %}</small></div>
+      <div class="actions">
+        {% if editable %}<button type="button" class="btn btn-sm btn-icon" data-move="up" aria-label="بالا">↑</button><button type="button" class="btn btn-sm btn-icon" data-move="down" aria-label="پایین">↓</button>{% endif %}
+        <a class="btn btn-sm" href="{% url 'dashboard:slide_edit' object.pk sl.pk %}">ویرایش</a>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<p class="empty">اسلایدی وجود ندارد.</p>{% endif %}
+  {% endwith %}
+</div>
+{% endif %}
+{% endblock %}

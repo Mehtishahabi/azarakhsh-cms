@@ -1,0 +1,6 @@
+{% include "components/section_open.html" %}
+  <div class="container two-col">
+    <div>{% include "components/section_head.html" %}{% if s.body %}<p>{{ s.body|linebreaksbr }}</p>{% endif %}</div>
+    <div>{% include "frontend/contact/_contact_form.html" with form=contact_form return_to=request.path %}</div>
+  </div>
+</section>

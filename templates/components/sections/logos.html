@@ -1,0 +1,5 @@
+{% include "components/section_open.html" %}
+  <div class="container">{% include "components/section_head.html" %}
+    <div class="logos stagger">{% for it in s.items %}{% if it.media %}<figure data-animate="fade-up">{% if it.link %}<a href="{{ it.link }}" target="_blank" rel="noopener">{% endif %}{% picture it.media "" "200px" False it.title %}{% if it.link %}</a>{% endif %}{% if type == 'certificates' %}<figcaption>{{ it.title }}{% if it.caption %}<br><small style="font-weight:400">{{ it.caption }}</small>{% endif %}{% if it.document %}<br><a href="{{ it.document.url }}" download>{% icon "download" 16 %} دریافت فایل</a>{% endif %}</figcaption>{% endif %}</figure>{% endif %}{% endfor %}</div>
+  </div>
+</section>

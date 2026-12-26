@@ -1,0 +1,9 @@
+{% if products or preview %}
+{% include "components/section_open.html" %}
+  <div class="container carousel" data-carousel>
+    <div class="head-row">{% include "components/section_head.html" %}<div class="carousel-nav"><button type="button" data-prev>{% icon "chevron-right" 20 "icon" "قبلی" %}</button><button type="button" data-next>{% icon "chevron-left" 20 "icon" "بعدی" %}</button></div></div>
+    <div class="carousel-track" style="--card-w:24%">{% for p in products %}{% include "components/product_card.html" %}{% empty %}<p>محصولی برای نمایش وجود ندارد.</p>{% endfor %}</div>
+    {% if s.cta_text and s.cta_link %}<div class="section-foot"><a class="btn btn-primary" href="{{ s.cta_link }}">{{ s.cta_text }}</a></div>{% endif %}
+  </div>
+</section>
+{% endif %}

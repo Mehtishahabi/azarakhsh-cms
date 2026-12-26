@@ -1,0 +1,6 @@
+{% include "components/font_face.html" with fam=s.d_title_font %}{% include "components/font_face.html" with fam=s.d_text_font %}<section class="cine-s cine-hero pos-{{ s.text_position|default:'center' }} mpos-{{ s.mobile_text_position|default:'bottom' }}{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}" style="{% cine_vars s %}--h:{{ s.height|default:'100' }}"{% if style.anchor %} id="{{ style.anchor }}"{% endif %} data-section="{{ section_id }}">
+  {% include "themes/cinematic/media.html" with eager=is_first %}
+  <div class="cine-hero__content cine-wrap">
+    <div class="cine-hero__text">{% if is_first %}{% include "themes/cinematic/headline.html" with tag="h1" %}{% else %}{% include "themes/cinematic/headline.html" with tag="h2" %}{% endif %}</div>
+  </div>
+</section>

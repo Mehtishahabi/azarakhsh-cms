@@ -1,0 +1,60 @@
+{% extends "dashboard/crud/form.html" %}
+{% block after_form %}
+{% if object %}
+<form class="panel" method="post" action="{% url 'dashboard:product_children' object.pk %}" id="children-form" novalidate>{% csrf_token %}
+  <h2>مشخصات فنی، ویژگی‌ها و گالری</h2>
+  <p class="muted" style="font-size:.85rem">فقط مشخصات تأییدشده محصول را وارد کنید.</p>
+  <input type="hidden" name="specs" id="specs-json"><input type="hidden" name="features" id="features-json"><input type="hidden" name="gallery" id="gallery-json">
+  <h3>مشخصات فنی</h3>
+  <table class="data" id="spec-table"><thead><tr><th>نام مشخصه</th><th>مقدار</th><th>واحد</th><th></th></tr></thead><tbody></tbody></table>
+  <button type="button" class="btn btn-sm" id="add-spec" style="margin:.6rem 0 1.2rem">+ افزودن مشخصه</button>
+  <h3>ویژگی‌های کلیدی</h3>
+  <div id="feature-list"></div>
+  <button type="button" class="btn btn-sm" id="add-feature" style="margin:.6rem 0 1.2rem">+ افزودن ویژگی</button>
+  <h3>گالری تصاویر و ویدیو</h3>
+  <div class="picker-multi" id="gallery-list"></div>
+  <button type="button" class="btn btn-sm" id="add-gallery" style="margin-top:.6rem">+ افزودن از کتابخانه</button>
+  {% if editable %}<div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره مشخصات و گالری</button></div>{% endif %}
+</form>
+{{ children_json|json_script:"children-data" }}
+{{ icon_choices|json_script:"icon-choices" }}
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if object %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var el = window.HD.el, d = JSON.parse(document.getElementById("children-data").textContent), icons = JSON.parse(document.getElementById("icon-choices").textContent);
+  var tbody = document.querySelector("#spec-table tbody"), fl = document.getElementById("feature-list"), gl = document.getElementById("gallery-list");
+  function specRow(s) {
+    var tr = el("tr", {}, [
+      el("td", {}, [el("input", { class: "input", "data-k": "name", value: s.name || "", "aria-label": "نام مشخصه" })]),
+      el("td", {}, [el("input", { class: "input", "data-k": "value", value: s.value || "", "aria-label": "مقدار" })]),
+      el("td", {}, [el("input", { class: "input", "data-k": "unit", value: s.unit || "", "aria-label": "واحد" })]),
+      el("td", {}, [el("button", { type: "button", class: "btn btn-sm btn-danger", text: "×", "aria-label": "حذف", onclick: function () { tr.remove(); } })])]);
+    tbody.appendChild(tr);
+  }
+  function featureRow(f) {
+    var sel = el("select", { class: "input", "data-k": "icon", "aria-label": "آیکون", style: "max-width:180px" });
+    icons.forEach(function (c) { var o = el("option", { value: c[0], text: c[1] }); if (c[0] === f.icon) o.selected = true; sel.appendChild(o); });
+    var row = el("div", { class: "actions", style: "margin-bottom:.4rem;flex-wrap:nowrap" }, [sel, el("input", { class: "input", "data-k": "title", value: f.title || "", "aria-label": "عنوان ویژگی" }), el("button", { type: "button", class: "btn btn-sm btn-danger", text: "×", "aria-label": "حذف", onclick: function () { row.remove(); } })]);
+    fl.appendChild(row);
+  }
+  function galleryTile(m) {
+    var t = el("span", { class: "preview", "data-id": m.id }, [window.HD.previewNode(m), el("button", { type: "button", class: "btn btn-sm btn-danger", text: "×", "aria-label": "حذف", onclick: function () { t.remove(); } })]);
+    gl.appendChild(t);
+  }
+  d.specs.forEach(specRow); d.features.forEach(featureRow); d.gallery.forEach(galleryTile);
+  document.getElementById("add-spec").onclick = function () { specRow({}); };
+  document.getElementById("add-feature").onclick = function () { featureRow({ icon: "check" }); };
+  document.getElementById("add-gallery").onclick = function () { window.HD.openPicker("media", galleryTile); };
+  document.getElementById("children-form").addEventListener("submit", function () {
+    var rows = function (container, sel) { return Array.prototype.map.call(container.querySelectorAll(sel), function (r) { var o = {}; r.querySelectorAll("[data-k]").forEach(function (i) { o[i.dataset.k] = i.value; }); return o; }); };
+    document.getElementById("specs-json").value = JSON.stringify(rows(tbody, "tr"));
+    document.getElementById("features-json").value = JSON.stringify(rows(fl, ".actions"));
+    document.getElementById("gallery-json").value = JSON.stringify(Array.prototype.map.call(gl.querySelectorAll("[data-id]"), function (t) { return t.dataset.id; }));
+  });
+});
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "frontend/base.html" %}
+{% load cms_tags %}
+{% block content %}
+{% page_hero project.title sub=project.summary listing="projects" %}
+<section class="section"><div class="container">
+  {% if project.cover %}<div class="ratio" style="aspect-ratio:21/9;margin-bottom:2rem">{% picture project.cover "" "100vw" True %}</div>{% endif %}
+  <div class="meta-row">{% if project.location %}<span>محل: {{ project.location }}</span>{% endif %}{% if project.year %}<span>سال: {{ project.year|fa_digits }}</span>{% endif %}</div>
+  <div class="prose">{{ project.body|safe }}</div>
+  {% if gallery %}<h2 style="margin-top:2rem">گالری</h2><div class="grid gallery-grid" style="--cols:3">{% for m in gallery %}<div class="ratio" style="aspect-ratio:4/3">{% include "components/media.html" with m=m controls=True %}</div>{% endfor %}</div>{% endif %}
+</div></section>
+{% endblock %}

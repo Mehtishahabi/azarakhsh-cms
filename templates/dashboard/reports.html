@@ -1,0 +1,13 @@
+{% extends "dashboard/base.html" %}
+{% block title %}آمار و گزارش‌ها{% endblock %}
+{% block content %}
+<div class="page-head"><h1>آمار و گزارش‌ها</h1><nav class="actions"><a class="btn{% if days == 7 %} btn-primary{% endif %}" href="?days=7">۷ روز</a><a class="btn{% if days == 30 %} btn-primary{% endif %}" href="?days=30">۳۰ روز</a><a class="btn{% if days == 90 %} btn-primary{% endif %}" href="?days=90">۹۰ روز</a></nav></div>
+<div class="alert alert-info">آمار بدون ذخیره IP یا کوکی جمع‌آوری می‌شود؛ بازدید مدیران، ربات‌ها و درخواست‌های Do-Not-Track شمرده نمی‌شود.</div>
+<div class="grid-cards"><div class="stat-card"><div class="v">{{ total|fa_digits }}</div><div class="l">کل بازدید</div></div><div class="stat-card"><div class="v">{{ forms_count.contacts|fa_digits }}</div><div class="l">پیام تماس</div></div><div class="stat-card"><div class="v">{{ forms_count.cooperation|fa_digits }}</div><div class="l">درخواست همکاری</div></div><div class="stat-card"><div class="v">{{ forms_count.applications|fa_digits }}</div><div class="l">درخواست استخدام</div></div></div>
+<div class="panel"><h2>روند بازدید</h2>{% include "dashboard/components/bars.html" with series=chart %}</div>
+<div class="cols-2">
+  <div class="panel"><h2>صفحات پربازدید</h2><ul class="list-plain">{% for r in top %}<li><code>{{ r.path }}</code><span>{{ r.v|fa_digits }}</span></li>{% empty %}<li class="muted">داده‌ای نیست.</li>{% endfor %}</ul></div>
+  <div class="panel"><h2>مقالات پربازدید</h2><ul class="list-plain">{% for r in top_articles %}<li><code>{{ r.path }}</code><span>{{ r.v|fa_digits }}</span></li>{% empty %}<li class="muted">داده‌ای نیست.</li>{% endfor %}</ul>
+  <h2 style="margin-top:1.4rem">محصولات پربازدید</h2><ul class="list-plain">{% for r in top_products %}<li><code>{{ r.path }}</code><span>{{ r.v|fa_digits }}</span></li>{% empty %}<li class="muted">داده‌ای نیست.</li>{% endfor %}</ul></div>
+</div>
+{% endblock %}

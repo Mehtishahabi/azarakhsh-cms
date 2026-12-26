@@ -1,0 +1,5 @@
+{% include "components/section_open.html" %}
+  <div class="container">{% include "components/section_head.html" %}
+    <ol class="timeline">{% for it in s.items %}<li data-animate="fade-up">{% if it.date %}<div class="date">{{ it.date|fa_digits }}</div>{% endif %}<h3>{{ it.title }}</h3>{% if it.text %}<p>{{ it.text|linebreaksbr }}</p>{% endif %}{% if it.image %}<div class="ratio" style="aspect-ratio:16/9;max-width:520px">{% picture it.image %}</div>{% endif %}</li>{% endfor %}</ol>
+  </div>
+</section>

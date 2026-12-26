@@ -1,0 +1,3 @@
+{% extends "frontend/base.html" %}
+{% block fallback_title %}دسترسی غیرمجاز{% endblock %}
+{% block content %}<section class="section"><div class="container empty-state" style="padding-block:6rem"><p class="stat-value">۴۰۳</p><h1>{% if csrf %}نشست شما منقضی شده است{% else %}دسترسی به این بخش مجاز نیست{% endif %}</h1><p>{% if csrf %}لطفاً صفحه را تازه کرده و دوباره تلاش کنید.{% else %}در صورت نیاز با مدیر سایت تماس بگیرید.{% endif %}</p><a class="btn btn-primary" href="/">صفحه اصلی</a></div></section>{% endblock %}

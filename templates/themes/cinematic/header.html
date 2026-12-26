@@ -1,0 +1,53 @@
+{% with nav=menus.header %}
+<header class="cine-header{% if not site.sticky_header %} is-static{% endif %}" data-header data-cine-header>
+  <div class="cine-header__bar">
+    <div class="cine-header__start">
+      <a class="cine-menu-btn" href="#cine-menu" data-cine-menu-open aria-controls="cine-menu" aria-expanded="false">
+        <span class="cine-menu-btn__lines" aria-hidden="true"><span></span><span></span></span><span class="cine-menu-btn__label">منو</span>
+      </a>
+    </div>
+    <a class="cine-header__logo" href="/" aria-label="{{ site.site_name_fa }} - صفحه اصلی">
+      {% if site.logo_light %}<img class="cine-logo cine-logo--light" src="{{ site.logo_light.url }}" alt="{{ site.site_name_fa }}" width="{{ site.logo_light.width|default:150 }}" height="{{ site.logo_light.height|default:40 }}">{% endif %}
+      {% if site.logo %}<img class="cine-logo{% if site.logo_light %} cine-logo--dark{% endif %}" src="{{ site.logo.url }}" alt="{{ site.site_name_fa }}" width="{{ site.logo.width|default:150 }}" height="{{ site.logo.height|default:40 }}">
+      {% elif not site.logo_light %}<span class="cine-header__wordmark">{{ site.site_name_fa }}</span>{% endif %}
+    </a>
+    <div class="cine-header__end">
+    </div>
+  </div>
+</header>
+<div class="cine-menu" id="cine-menu" role="dialog" aria-modal="true" aria-label="منوی اصلی" data-cine-menu>
+  <a class="cine-menu__scrim" href="#" data-cine-menu-close tabindex="-1" aria-hidden="true"></a>
+  <div class="cine-menu__panel">
+    <a class="cine-menu__close" href="#" data-cine-menu-close aria-label="بستن منو">{% icon "close" 26 %}</a>
+    <div class="cine-menu__grid">
+      <nav class="cine-menu__nav" aria-label="منوی اصلی">
+        {% for item in nav %}
+          {% if item.children_list %}
+          <div class="cine-menu__group">
+            <p class="cine-menu__label"><span dir="auto">{{ item.title }}</span></p>
+            <ul>{% for child in item.children_list %}<li><a class="cine-menu__link" href="{{ child.get_url }}"{% if request.path == child.get_url %} aria-current="page"{% endif %}><span dir="auto">{{ child.title }}</span>{% if child.children_list %}{% icon "chevron-left" 16 %}{% endif %}</a></li>{% endfor %}</ul>
+          </div>
+          {% endif %}
+        {% endfor %}
+        <ul class="cine-menu__flat">{% for item in nav %}{% if not item.children_list %}<li><a class="cine-menu__link" href="{{ item.get_url }}"{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}{% if request.path == item.get_url %} aria-current="page"{% endif %}><span dir="auto">{{ item.title }}</span></a></li>{% endif %}{% endfor %}</ul>
+        {% if site.show_search_in_header %}
+        <form class="cine-menu__search" action="{% url 'core:search' %}" method="get" role="search">
+          <label class="sr-only" for="cine-q">جست‌وجو</label>{% icon "search" 18 %}<input id="cine-q" type="search" name="q" placeholder="جست‌وجو…" minlength="2">
+        </form>
+        {% endif %}
+      </nav>
+      {% if menus.showcase %}
+      <ul class="cine-menu__cards" role="list">
+        {% for c in menus.showcase %}
+        <li><a class="cine-menu__card" href="{{ c.get_url }}"{% if c.video %} data-cine-hover{% endif %}>
+          {% if c.image %}<img src="{{ c.image.url }}" alt="" loading="lazy">{% endif %}
+          {% if c.video %}<video class="cine-model__video" muted loop playsinline preload="none" aria-hidden="true" data-src="{{ c.video.url }}"></video>{% endif %}
+          <span class="cine-menu__card-title"><span dir="auto">{{ c.title }}</span></span>
+        </a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endwith %}

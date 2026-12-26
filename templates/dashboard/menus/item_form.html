@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% block title %}آیتم منو{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:menus_list' %}">منوها</a> / <a href="{% url 'dashboard:menus_edit' menu.pk %}">{{ menu.name }}</a> / {{ item|default:"آیتم جدید" }}</div>
+<div class="page-head"><h1>{% if item %}ویرایش «{{ item.title }}»{% else %}آیتم جدید{% endif %}</h1>
+{% if item %}<form method="post" action="{% url 'dashboard:menu_item_delete' menu.pk item.pk %}" data-confirm="آیتم و زیرمجموعه‌های آن حذف شوند؟">{% csrf_token %}<button class="btn btn-danger" type="submit">حذف</button></form>{% endif %}</div>
+<form method="post" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="panel"><p class="muted">بر اساس «نوع لینک»، فقط فیلد مقصد مربوطه را پر کنید.</p><div class="form-grid">{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}</div></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره</button><a class="btn" href="{% url 'dashboard:menus_edit' menu.pk %}">انصراف</a></div>
+</form>
+{% endblock %}

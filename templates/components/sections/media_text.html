@@ -1,0 +1,13 @@
+{% include "components/section_open.html" %}
+  <div class="container media-text{% if type == 'text_image' %} media-end{% elif type == 'video_text' and s.media_side == 'end' %} media-end{% endif %}">
+    <div class="mt-media"{% if style.animation != 'none' %} data-animate="zoom"{% endif %}><div class="ratio" style="aspect-ratio:{{ s.ratio|default:'4/5' }}">{% include "components/media.html" with m=s.media poster=s.poster mobile=s.mobile_media %}</div></div>
+    <div{% if style.animation != 'none' %} data-animate="{{ style.animation|default:'fade-up' }}"{% endif %}>
+      {% if s.eyebrow %}<p class="eyebrow">{{ s.eyebrow }}</p>{% endif %}
+      {% if s.title %}{% if is_first %}<h1>{{ s.title }}</h1>{% else %}<h2>{{ s.title }}</h2>{% endif %}{% endif %}
+      {% if s.subtitle %}<p class="lead">{{ s.subtitle }}</p>{% endif %}
+      {% if s.body %}{{ s.body|linebreaks }}{% endif %}
+      {% if s.items %}<ul class="feature-list stagger">{% for it in s.items %}<li data-animate="fade-up"><span class="fi">{% if it.image %}{% picture it.image %}{% else %}{% icon it.icon 24 %}{% endif %}</span>{{ it.label }}</li>{% endfor %}</ul>{% endif %}
+      {% include "components/cta_buttons.html" with primary="btn-primary" %}
+    </div>
+  </div>
+</section>

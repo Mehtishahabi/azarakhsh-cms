@@ -1,0 +1,5 @@
+{# Card media: image, or a muted looping video that is attached only when visible (poster first). Expects it. #}
+{% if it.media.kind == "video" %}
+<div class="cine-media cine-media--card"><picture class="cine-media__poster">{% if it.poster %}<img src="{{ it.poster.url }}" alt="{{ it.alt }}" loading="lazy" decoding="async">{% elif it.media.poster %}<img src="{{ it.media.poster.url }}" alt="{{ it.alt }}" loading="lazy" decoding="async">{% endif %}</picture>
+<video class="cine-media__video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-cine-video data-src="{{ it.media.url }}" data-autoplay="1" data-loop="1"></video></div>
+{% elif it.media %}{% picture it.media "cine-card__img" "(max-width: 767px) 100vw, 50vw" False it.alt %}{% endif %}

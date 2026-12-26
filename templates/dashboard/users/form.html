@@ -1,0 +1,23 @@
+{% extends "dashboard/base.html" %}
+{% load dashboard_tags %}
+{% block title %}{% if object %}{{ object.username }}{% else %}کاربر جدید{% endif %}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:users_list' %}">کاربران</a> / {{ object.username|default:"جدید" }}</div>
+<div class="page-head"><h1>{% if object %}{{ object.display_name }}{% else %}کاربر جدید{% endif %}</h1></div>
+<div class="cols-main">
+  <form method="post" novalidate autocomplete="off">{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    <div class="panel"><div class="form-grid">{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}</div>
+    {% if object %}<p class="help muted">برای تغییر رمز عبور، فیلدهای رمز را پر کنید؛ در غیر این صورت خالی بگذارید.</p>{% endif %}</div>
+    {% if can_edit %}<div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره</button><a class="btn" href="{% url 'dashboard:users_list' %}">انصراف</a></div>{% endif %}
+  </form>
+  {% if object and can_edit and object.pk != request.user.pk %}
+  <aside class="panel"><h2>اقدامات</h2><div class="actions" style="flex-direction:column;align-items:stretch">
+    <form method="post" action="{% url 'dashboard:users_action' object.pk 'logout_all' %}" data-confirm="تمام نشست‌های فعال این کاربر باطل شود؟">{% csrf_token %}<button class="btn" type="submit" style="width:100%">ابطال نشست‌های فعال</button></form>
+    {% if object.is_active %}<form method="post" action="{% url 'dashboard:users_action' object.pk 'deactivate' %}" data-confirm="حساب غیرفعال شود؟">{% csrf_token %}<button class="btn" type="submit" style="width:100%">غیرفعال کردن حساب</button></form>
+    {% else %}<form method="post" action="{% url 'dashboard:users_action' object.pk 'activate' %}">{% csrf_token %}<button class="btn" type="submit" style="width:100%">فعال کردن حساب</button></form>{% endif %}
+    {% if request.user|can_do:"users:delete" %}<form method="post" action="{% url 'dashboard:users_action' object.pk 'delete' %}" data-confirm="کاربر حذف شود؟ این عملیات قابل بازگشت نیست.">{% csrf_token %}<button class="btn btn-danger" type="submit" style="width:100%">حذف کاربر</button></form>{% endif %}
+  </div></aside>
+  {% endif %}
+</div>
+{% endblock %}

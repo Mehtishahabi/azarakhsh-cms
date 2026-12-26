@@ -1,0 +1,35 @@
+﻿{% load static %}<!doctype html>
+<html lang="fa" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "components/seo/meta.html" %}
+  <meta name="theme-color" content="{{ theme.color_primary }}">
+  {% if site.favicon %}<link rel="icon" href="{{ site.favicon.url }}">{% endif %}
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/n3.css' %}">
+  {# Theme variables last so panel settings always win over stylesheet defaults #}
+  {% include "components/theme_style.html" %}
+  {% block head %}{% endblock %}
+</head>
+<body class="n3 {% block body_class %}{% endblock %}">
+  <div class="page-loader" aria-hidden="true"><div class="page-loader__sun"><span></span></div><strong>هورشید</strong></div>
+  <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+  {% if is_preview %}<div class="preview-bar" role="status">حالت پیش‌نمایش — این نسخه برای عموم قابل مشاهده نیست.</div>{% endif %}
+  {% include "components/header.html" %}
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "components/footer.html" %}
+  {% if messages %}
+  <div class="messages" role="status" aria-live="polite">
+    {% for m in messages %}<div class="alert alert-{{ m.tags }}">{{ m }}</div>{% endfor %}
+  </div>
+  {% endif %}
+  <script src="{% static 'js/site.js' %}" defer></script>
+  <script src="{% static 'js/n3.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
+

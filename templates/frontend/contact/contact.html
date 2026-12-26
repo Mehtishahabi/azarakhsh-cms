@@ -1,0 +1,26 @@
+{% extends "frontend/base.html" %}
+{% load cms_tags %}
+{% block content %}
+{% page_hero "تماس با ما" sub=site.tagline listing="contact" %}
+<section class="section">
+  <div class="container two-col">
+    <div>
+      <h2>فرم تماس</h2>
+      {% if subjects %}<datalist id="subjects">{% for s in subjects %}<option value="{{ s }}">{% endfor %}</datalist>{% endif %}
+      {% include "frontend/contact/_contact_form.html" %}
+    </div>
+    <aside class="side-box">
+      <h2 style="font-size:1.2rem">اطلاعات تماس</h2>
+      <ul class="contact-list">
+        {% if site.phone %}<li>{% icon "phone" 20 %}<a href="tel:{{ site.phone }}" dir="ltr">{{ site.phone|fa_digits }}</a></li>{% endif %}
+        {% if site.mobile %}<li>{% icon "phone" 20 %}<a href="tel:{{ site.mobile }}" dir="ltr">{{ site.mobile|fa_digits }}</a></li>{% endif %}
+        {% if site.email %}<li>{% icon "mail" 20 %}<a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+        {% if site.office_address %}<li>{% icon "pin" 20 %}<span><strong>دفتر:</strong> {{ site.office_address }}</span></li>{% endif %}
+        {% if site.factory_address %}<li>{% icon "factory" 20 %}<span><strong>کارخانه:</strong> {{ site.factory_address }}</span></li>{% endif %}
+        {% if site.working_hours %}<li>{% icon "clock" 20 %}{{ site.working_hours }}</li>{% endif %}
+      </ul>
+      {% if site.map_latitude and site.map_longitude %}<p style="margin-top:1rem"><a class="btn btn-outline" href="https://www.openstreetmap.org/?mlat={{ site.map_latitude }}&amp;mlon={{ site.map_longitude }}#map=16/{{ site.map_latitude }}/{{ site.map_longitude }}" target="_blank" rel="noopener">مشاهده روی نقشه</a></p>{% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% include "components/n3_open.html" %}
+{% include "components/font_face.html" with fam=s.label_font %}{% for it in s.items %}{% include "components/font_face.html" with fam=it.label_font %}{% endfor %}
+  <div class="n3-ingredient" data-parallax>
+    <div class="n3-ingredient__wrapper">
+      <div class="n3-ingredient__content">
+        {% if s.title %}<div class="n3-h4-title n3-ingredient__title" dir="auto">{{ s.title }}</div>{% endif %}
+        {% if s.text %}<div class="n3-ingredient__text" dir="auto"><p>{{ s.text|linebreaksbr }}</p></div>{% endif %}
+        <div class="n3-ingredient__cta">{% include "components/n3_button.html" with text=s.cta_text link=s.cta_link %}</div>
+      </div>
+      {% for it in s.items %}{% if forloop.counter0 == 1 or forloop.counter0 == 2 %}
+      <div class="n3-ingredient__item n3-ingredient__item-{{ forloop.counter0 }}" data-speed="{% cycle '0.10' '0.18' '0.14' '0.08' %}">
+        <div class="n3-ingredient__media">{% if it.image %}{% picture it.image "" "(min-width: 768px) 30vw, 50vw" False it.label %}{% endif %}</div>
+        {% if it.label %}<div class="n3-ingredient__label">{% icon "sketch-arrow" 70 %}<span dir="auto"{% with fnt=it.label_font|default:s.label_font %}{% if fnt %} style="font-family:{{ fnt.css_stack }}"{% endif %}{% endwith %}>{{ it.label }}</span></div>{% endif %}
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+    {% for it in s.items %}{% if forloop.counter0 == 0 or forloop.counter0 == 3 %}
+    <div class="n3-ingredient__item n3-ingredient__item-{{ forloop.counter0 }}" data-speed="{% if forloop.counter0 == 0 %}0.12{% else %}0.2{% endif %}">
+      <div class="n3-ingredient__media">{% if it.image %}{% picture it.image "" "(min-width: 768px) 30vw, 50vw" False it.label %}{% endif %}</div>
+      {% if it.label %}<div class="n3-ingredient__label">{% icon "sketch-arrow" 70 %}<span dir="auto"{% with fnt=it.label_font|default:s.label_font %}{% if fnt %} style="font-family:{{ fnt.css_stack }}"{% endif %}{% endwith %}>{{ it.label }}</span></div>{% endif %}
+      {% if forloop.counter0 == 0 %}
+        {% if s.decor1 %}<div class="n3-ingredient__blurred n3-ingredient__blurred-0" data-speed="0.3" aria-hidden="true">{% picture s.decor1 "" "20vw" False "" %}</div>{% endif %}
+        {% if s.decor2 %}<div class="n3-ingredient__blurred n3-ingredient__blurred-1" data-speed="0.25" aria-hidden="true">{% picture s.decor2 "" "20vw" False "" %}</div>{% endif %}
+      {% endif %}
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+</section>

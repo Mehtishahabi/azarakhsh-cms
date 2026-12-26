@@ -1,0 +1,21 @@
+{% with cs=s.card_style|default:theme.product_card_style|default:"modern" %}
+{% if cs == "modern" %}
+<a class="product-card pc-modern" href="{{ p.get_absolute_url }}">
+  <div class="pc-img">{% include "components/media.html" with m=p.main_image cls="" %}</div>
+  <div class="pc-fade" aria-hidden="true"></div>
+  {% if p.is_featured %}<span class="badge pc-badge">ویژه</span>{% endif %}
+  <div class="pc-title"><h3 dir="auto">{{ p.name }}</h3>{% if p.category %}<span dir="auto">{{ p.category.name }}</span>{% endif %}</div>
+  <span class="pc-arrow" aria-hidden="true">{% icon "arrow-up-left" 20 %}</span>
+</a>
+{% elif cs == "minimal" %}
+<a class="product-card pc-minimal" href="{{ p.get_absolute_url }}">
+  <div class="pc-img">{% include "components/media.html" with m=p.main_image cls="" %}{% if p.is_featured %}<span class="badge pc-badge">ویژه</span>{% endif %}</div>
+  <div class="pc-body"><h3 dir="auto">{{ p.name }}</h3>{% if p.short_description %}<p dir="auto">{{ p.short_description|truncatewords:12 }}</p>{% endif %}<span class="pc-more">مشاهده محصول {% icon "arrow-left" 16 %}</span></div>
+</a>
+{% else %}
+<a class="product-card" href="{{ p.get_absolute_url }}">
+  <div class="ratio">{% include "components/media.html" with m=p.main_image cls="" %}</div>
+  <div class="pc-body">{% if p.is_featured %}<span class="badge">ویژه</span>{% endif %}<h3>{{ p.name }}</h3>{% if p.short_description %}<p>{{ p.short_description|truncatewords:18 }}</p>{% endif %}</div>
+</a>
+{% endif %}
+{% endwith %}

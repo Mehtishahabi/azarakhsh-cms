@@ -1,0 +1,18 @@
+{% include "components/section_open.html" %}
+  <div class="container">
+    {% include "components/section_head.html" %}
+    <div class="grid stagger" style="--cols:{{ s.columns|default:3 }}">
+      {% for it in s.items %}
+      <article class="card{% if type == 'feature_cards' and s.card_style == 'media' %} card-feature{% endif %}"{% if style.animation != 'none' %} data-animate="{{ style.animation|default:'fade-up' }}"{% endif %}>
+        {% if it.image %}<div class="card-media">{% picture it.image %}</div>{% elif type == 'feature_cards' and s.card_style == 'media' %}<div class="card-media"><div class="media-fallback"></div></div>{% endif %}
+        <div class="card-body">
+          {% if type == 'icon_cards' and it.icon %}<span class="card-icon">{% icon it.icon 28 %}</span>{% endif %}
+          {% if it.title %}<h3>{{ it.title }}</h3>{% endif %}
+          {% if it.text %}<p>{{ it.text|linebreaksbr }}</p>{% endif %}
+          {% if it.link %}<a class="btn-link stretched" href="{{ it.link }}">{{ it.link_text|default:"بیشتر بدانید" }} {% icon "arrow-left" 18 %}</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

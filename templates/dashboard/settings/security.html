@@ -1,0 +1,9 @@
+{% extends "dashboard/base.html" %}
+{% block title %}امنیت و محیط{% endblock %}
+{% block content %}
+<div class="page-head"><h1>وضعیت امنیت و پیکربندی محیط</h1></div>
+<div class="alert alert-info">این تنظیمات از فایل <code>.env</code> سرور خوانده می‌شوند و به دلایل امنیتی از پنل قابل تغییر نیستند. مقادیر محرمانه نمایش داده نمی‌شوند.</div>
+<div class="panel"><table class="data"><thead><tr><th>مورد</th><th>وضعیت</th><th></th></tr></thead><tbody>
+{% for label, value, ok in checks %}<tr><td>{{ label }}</td><td>{{ value }}</td><td>{% if ok %}<span class="status st-published">مناسب</span>{% else %}<span class="status st-pending">نیازمند بررسی</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% include "components/font_face.html" with fam=s.d_title_font %}{% include "components/font_face.html" with fam=s.d_text_font %}<section class="cine-s cine-cards{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}"{% if style.anchor %} id="{{ style.anchor }}"{% endif %} style="{% cine_vars s %}" data-section="{{ section_id }}">
+  {% if s.title %}<h2 class="cine-heading cine-indent" data-cine-reveal><span dir="auto">{{ s.title }}</span></h2>{% endif %}
+  <ul class="cine-cards__grid cols-{{ s.columns|default:'3' }}" role="list" style="--ratio:{{ s.ratio|default:'16/9' }}">
+    {% for it in s.items %}
+    <li class="cine-card" data-cine-reveal>
+      <div class="cine-card__media">{% include "themes/cinematic/item_media.html" %}</div>
+      <h3 class="cine-card__title"><span dir="auto">{{ it.title }}</span></h3>
+      {% if it.subtitle %}<p class="cine-card__sub"><span dir="auto">{{ it.subtitle }}</span></p>{% endif %}
+      {% if it.link %}<a class="cine-underline" href="{{ it.link }}"><span dir="auto">{{ it.link_text|default:"بیشتر بدانید" }}</span><span class="sr-only"> — {{ it.title }}</span></a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>

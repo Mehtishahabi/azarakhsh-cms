@@ -1,0 +1,10 @@
+{% include "components/section_open.html" %}
+  <div{% if not style.full_width %} class="container"{% endif %}>
+    <figure style="margin:0"{% if style.animation != 'none' %} data-animate="{{ style.animation|default:'fade-up' }}"{% endif %}>
+      <div class="ratio" style="aspect-ratio:{{ s.ratio|default:'16/9' }};{% if style.full_width %}border-radius:0{% endif %}">
+        {% if s.link %}<a href="{{ s.link }}">{% endif %}{% include "components/media.html" with m=s.image|default:s.video poster=s.poster controls=s.controls autoplay=s.autoplay %}{% if s.link %}</a>{% endif %}
+      </div>
+      {% if s.caption %}<figcaption class="container" style="padding-top:.8rem;color:var(--color-muted)">{{ s.caption }}</figcaption>{% endif %}
+    </figure>
+  </div>
+</section>

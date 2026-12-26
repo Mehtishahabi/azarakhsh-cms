@@ -1,0 +1,20 @@
+{% extends "dashboard/base.html" %}
+{% load dashboard_tags %}
+{% block title %}فونت {{ family.name }}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:fonts' %}">فونت‌ها</a> / {{ family.name }}</div>
+<div class="page-head"><h1>{{ family.name }}</h1></div>
+<style>{% for ff in family.files.all %}@font-face{font-family:'preview-{{ family.pk }}';src:url('{{ ff.file.url }}') format('{{ ff.format }}');font-weight:{{ ff.weight }};font-style:{{ ff.style }};}{% endfor %}</style>
+<div class="cols-main">
+  <div class="panel">
+    <table class="data"><thead><tr><th>وزن</th><th>استایل</th><th>فرمت</th><th>نمونه</th><th></th></tr></thead><tbody>
+    {% for ff in family.files.all %}<tr><td>{{ ff.weight }}</td><td>{{ ff.style }}</td><td>{{ ff.format }}</td><td style="font-family:'preview-{{ family.pk }}';font-weight:{{ ff.weight }};font-style:{{ ff.style }};font-size:1.2rem">هورشید تابان انرژی پایدار ۱۲۳۴</td>
+      <td>{% if request.user|can_do:"fonts:delete" %}<form class="inline" method="post" action="{% url 'dashboard:font_file_delete' family.pk ff.pk %}" data-confirm="فایل این وزن حذف شود؟">{% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">حذف</button></form>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="5" class="empty">فایلی آپلود نشده است.</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+  {% if request.user|can_do:"fonts:edit" %}
+  <form class="panel" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}<h2>آپلود فایل وزن</h2>{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}<button class="btn btn-primary" type="submit">آپلود</button></form>
+  {% endif %}
+</div>
+{% endblock %}

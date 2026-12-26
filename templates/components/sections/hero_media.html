@@ -1,0 +1,13 @@
+{% with m=s.image|default:s.video|default:s.media mob=s.mobile_image|default:s.mobile_video %}
+<section class="hero s-{{ type }}{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}" data-section="{{ section_id }}"{% if style.anchor %} id="{{ style.anchor }}"{% endif %} style="--hero-h:{{ s.height|default:'85vh' }};--overlay:{{ s.overlay_opacity|percent_to_ratio:35 }}">
+  <div class="hero-media">{% include "components/media.html" with m=m poster=s.poster mobile=mob eager=is_first %}</div>
+  <div class="container hero-content pos-{{ s.text_position|default:'start' }}">
+    <div class="hero-text"{% if style.animation != 'none' %} data-animate="{{ style.animation|default:'fade-up' }}"{% endif %}>
+      {% if s.eyebrow %}<p class="eyebrow">{{ s.eyebrow }}</p>{% endif %}
+      {% if s.title %}{% if is_first %}<h1>{{ s.title }}</h1>{% else %}<h2>{{ s.title }}</h2>{% endif %}{% endif %}
+      {% if s.subtitle %}<p>{{ s.subtitle|linebreaksbr }}</p>{% endif %}
+      {% include "components/cta_buttons.html" %}
+    </div>
+  </div>
+</section>
+{% endwith %}

@@ -1,0 +1,22 @@
+<section class="n3-key-visual{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}" data-section="{{ section_id }}" data-key-visual{% if style.anchor %} id="{{ style.anchor }}"{% endif %}>
+  <div class="n3-key-visual__content">
+    {% if s.title %}<div class="n3-key-visual__title">{% if is_first %}<h1 dir="auto">{{ s.title }}</h1>{% else %}<h2 class="n3-h1" dir="auto">{{ s.title }}</h2>{% endif %}</div>{% endif %}
+    {% if s.links %}
+    <nav class="n3-glass" aria-label="{{ s.title|default:'لینک‌ها' }}">
+      <div class="n3-key-visual__links">{% for l in s.links %}{% if not forloop.first %}<span class="n3-dot" aria-hidden="true"></span>{% endif %}<a href="{{ l.link }}">{{ l.label }}</a>{% endfor %}</div>
+    </nav>
+    {% endif %}
+  </div>
+  <div class="n3-key-visual__media" aria-hidden="true">
+    {% for v in s.videos %}{% if v.video %}
+    <video data-src="{{ v.video.playback_url }}"{% if v.mobile_video %} data-src-mobile="{{ v.mobile_video.playback_url }}"{% endif %}{% if v.poster %} poster="{{ v.poster.url }}"{% elif v.video.poster %} poster="{{ v.video.poster.url }}"{% endif %} muted playsinline preload="{% if forloop.first %}metadata{% else %}none{% endif %}" disablepictureinpicture{% if forloop.first %} class="is-active"{% endif %} title="{{ v.title }}"></video>
+    {% endif %}{% empty %}<div class="media-fallback"></div>{% endfor %}
+    {% if s.audio %}<audio data-kv-audio src="{{ s.audio.url }}" loop preload="none"></audio>{% endif %}
+  </div>
+  {% if s.show_controls %}
+  <div class="n3-video-controls n3-key-visual__controls">
+    <button type="button" class="n3-video-controls__button" data-kv-play aria-pressed="false"><span class="i-pause">{% icon "pause" 18 "icon" "توقف ویدیو" %}</span><span class="i-play" hidden>{% icon "play" 18 "icon" "پخش ویدیو" %}</span></button>
+    {% if s.audio %}<button type="button" class="n3-video-controls__button" data-kv-mute aria-pressed="true"><span class="i-off">{% icon "volume-off" 18 "icon" "پخش صدا" %}</span><span class="i-on" hidden>{% icon "volume-on" 18 "icon" "قطع صدا" %}</span></button>{% endif %}
+  </div>
+  {% endif %}
+</section>

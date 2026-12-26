@@ -1,0 +1,4 @@
+{% if s.cta_text and s.cta_link or s.cta2_text and s.cta2_link %}<div class="hero-actions">
+  {% if s.cta_text and s.cta_link %}<a class="btn {{ primary|default:'btn-gold' }}" href="{{ s.cta_link }}">{{ s.cta_text }} {% icon "arrow-left" 18 %}</a>{% endif %}
+  {% if s.cta2_text and s.cta2_link %}<a class="btn btn-outline" href="{{ s.cta2_link }}">{{ s.cta2_text }}</a>{% endif %}
+</div>{% endif %}

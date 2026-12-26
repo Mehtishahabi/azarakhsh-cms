@@ -1,0 +1,50 @@
+{% extends "frontend/base.html" %}
+{% block content %}
+<article class="post">
+  <header class="post-head">
+    <div class="container post-head__inner">
+      {% include "components/breadcrumbs.html" %}
+      <div class="post-head__tags">
+        <span class="post-pill">{{ article.get_kind_display }}</span>
+        {% if article.category %}<a class="post-pill post-pill--soft" href="{{ article.category.get_absolute_url }}"><span dir="auto">{{ article.category }}</span></a>{% endif %}
+      </div>
+      <h1 class="post-title" dir="auto">{{ article.title }}</h1>
+      {% if article.excerpt %}<p class="post-lead" dir="auto">{{ article.excerpt }}</p>{% endif %}
+      <ul class="post-meta">
+        {% if article.author %}<li class="post-meta__author"><span class="post-avatar" aria-hidden="true">{{ article.author.display_name|slice:":1" }}</span><span><small>نویسنده</small><b dir="auto">{{ article.author.display_name }}</b></span></li>{% endif %}
+        <li>{% icon "clock" 16 %}<span><small>تاریخ انتشار</small><time datetime="{{ article.display_date|date:'c' }}">{{ article.display_date|jdate }}</time></span></li>
+        <li>{% icon "file" 16 %}<span><small>زمان مطالعه</small><b>{{ article.reading_time|fa_digits }} دقیقه</b></span></li>
+      </ul>
+    </div>
+  </header>
+
+  {% if article.featured_image %}
+  <div class="container"><figure class="post-cover">{% picture article.featured_image "" "(max-width: 1280px) 100vw, 1240px" True %}</figure></div>
+  {% endif %}
+
+  <div class="container post-layout{% if not toc %} post-layout--single{% endif %}">
+    {% if toc %}
+    <aside class="post-aside">
+      <details class="post-toc" open>
+        <summary>{% icon "layers" 16 %} فهرست مطالب {% icon "chevron-down" 14 "icon chev" %}</summary>
+        <ol>{% for h in toc %}<li class="l{{ h.level }}"><a href="#{{ h.id }}" dir="auto">{{ h.text }}</a></li>{% endfor %}</ol>
+      </details>
+    </aside>
+    {% endif %}
+    <div class="post-main">
+      <div class="prose post-body" data-auto-dir>{{ article.body|safe }}</div>
+      {% with tags=article.tags.all %}{% if tags %}<div class="post-tags">{% for t in tags %}<a class="chip" href="{{ t.get_absolute_url }}"><span dir="auto">#{{ t.name }}</span></a>{% endfor %}</div>{% endif %}{% endwith %}
+      <div class="post-share">
+        <span class="post-share__label">{% icon "share" 18 %} این مطلب را به اشتراک بگذارید</span>
+        <div class="post-share__links">
+          <a class="post-share__btn" href="https://t.me/share/url?url={{ share_url|urlencode }}&amp;text={{ article.title|urlencode }}" target="_blank" rel="noopener" aria-label="تلگرام">{% icon "telegram" 18 %}</a>
+          <a class="post-share__btn" href="https://wa.me/?text={{ share_url|urlencode }}" target="_blank" rel="noopener" aria-label="واتس‌اپ">{% icon "whatsapp" 18 %}</a>
+          <a class="post-share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url|urlencode }}" target="_blank" rel="noopener" aria-label="لینکدین">{% icon "linkedin" 18 %}</a>
+          <button type="button" class="post-share__btn post-share__copy" data-copy="{{ share_url }}">{% icon "link" 18 %} <span>کپی لینک</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+{% if related %}<section class="section post-related"><div class="container"><div class="post-related__head"><h2>مطالب مرتبط</h2><a class="post-pill post-pill--soft" href="{% url 'blog:list' %}">همه مقالات {% icon "arrow-left" 14 %}</a></div><div class="grid" style="--cols:3">{% for a in related %}{% include "components/article_card.html" %}{% endfor %}</div></div></section>{% endif %}
+{% endblock %}

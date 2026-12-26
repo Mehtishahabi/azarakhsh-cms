@@ -1,0 +1,27 @@
+{% include "components/n3_open.html" %}
+  <div class="n3-container">
+    <div class="n3-carousel n3-carousel--stories n3-text-{{ s.text_align|default:'auto' }}" data-n3-carousel style="--cols:3">
+      <ul class="n3-carousel__track">
+        {% for it in s.items %}
+        <li class="n3-carousel__slide">
+          <article class="n3-card-story">
+            {% if it.link %}<a class="n3-card-story__link" href="{{ it.link }}"><span class="sr-only">{{ it.title }}</span></a>{% endif %}
+            <div class="n3-card-story__card">{% if it.image %}{% picture it.image "n3-image" "(min-width:768px) 33vw, 85vw" %}{% endif %}</div>
+            <div class="n3-card-story__content">
+              <div class="n3-card-story__title" dir="auto">{{ it.title }}</div>
+              {% if it.text %}<div class="n3-card-story__description" dir="auto"><p>{{ it.text }}</p></div>{% endif %}
+              <span class="n3-card-story__cta" dir="auto">{{ it.cta_text|default:"Read more" }}</span>
+            </div>
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="n3-carousel__controls">
+        <button type="button" class="n3-carousel__arrow n3-carousel__arrow--prev" data-prev>{% icon "chevron-right" 34 "icon" "قبلی" %}</button>
+        <ul class="n3-carousel__dots" data-dots></ul>
+        <button type="button" class="n3-carousel__arrow n3-carousel__arrow--next" data-next>{% icon "chevron-left" 34 "icon" "بعدی" %}</button>
+      </div>
+    </div>
+    {% if s.cta_text and s.cta_link %}<div class="n3-section__link">{% include "components/n3_button.html" with text=s.cta_text link=s.cta_link variant="secondary" %}</div>{% endif %}
+  </div>
+</section>

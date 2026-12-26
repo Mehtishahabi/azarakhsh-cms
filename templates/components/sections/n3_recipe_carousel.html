@@ -1,0 +1,35 @@
+{% include "components/n3_open.html" %}
+  <div class="n3-container">
+    <div class="n3-carousel" data-n3-carousel style="--cols:{{ s.columns|default:3 }}">
+      <ul class="n3-carousel__track">
+        {% for it in s.items %}
+        <li class="n3-carousel__slide">
+          <article class="n3-card-recipe">
+            <a class="n3-card-recipe__link" href="{{ it.link|default:'#' }}">
+              <div class="n3-card-recipe__card">
+                {% if it.image %}{% picture it.image "n3-image" "(min-width:768px) 33vw, 85vw" %}{% endif %}
+                <div class="n3-card-recipe__overlay"><span class="n3-card-recipe__cta" dir="auto">{{ s.hover_text|default:"View" }}</span></div>
+              </div>
+              <div class="n3-card-recipe__content">
+                <div class="n3-card-recipe__title" dir="auto">{{ it.title }}</div>
+                {% if it.tag1 or it.tag2 %}
+                <ul class="n3-tags">
+                  {% if it.tag1 %}<li class="n3-tags__tag">{% if it.tag1_icon %}{% icon it.tag1_icon 20 %}{% endif %}<span dir="auto">{{ it.tag1 }}</span></li>{% endif %}
+                  {% if it.tag2 %}<li class="n3-tags__tag">{% if it.tag2_icon %}{% icon it.tag2_icon 20 %}{% endif %}<span dir="auto">{{ it.tag2 }}</span></li>{% endif %}
+                </ul>
+                {% endif %}
+              </div>
+            </a>
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="n3-carousel__controls">
+        <button type="button" class="n3-carousel__arrow n3-carousel__arrow--prev" data-prev>{% icon "chevron-right" 34 "icon" "قبلی" %}</button>
+        <ul class="n3-carousel__dots" data-dots></ul>
+        <button type="button" class="n3-carousel__arrow n3-carousel__arrow--next" data-next>{% icon "chevron-left" 34 "icon" "بعدی" %}</button>
+      </div>
+    </div>
+    {% if s.cta_text and s.cta_link %}<div class="n3-section__link">{% include "components/n3_button.html" with text=s.cta_text link=s.cta_link variant="secondary" %}</div>{% endif %}
+  </div>
+</section>

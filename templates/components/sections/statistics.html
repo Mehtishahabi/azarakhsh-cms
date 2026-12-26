@@ -1,0 +1,5 @@
+{% include "components/section_open.html" %}
+  <div class="container">{% include "components/section_head.html" %}
+    <div class="stats stagger">{% for it in s.items %}<div data-animate="fade-up"><div class="stat-value">{{ it.value|fa_digits }}{{ it.suffix }}</div><div class="stat-label">{{ it.label }}</div></div>{% endfor %}</div>
+  </div>
+</section>

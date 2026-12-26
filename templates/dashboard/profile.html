@@ -1,0 +1,9 @@
+{% extends "dashboard/base.html" %}
+{% block title %}پروفایل{% endblock %}
+{% block content %}
+<div class="page-head"><h1>پروفایل من</h1></div>
+<div class="cols-2">
+  <form class="panel" method="post" novalidate>{% csrf_token %}<h2>اطلاعات شخصی</h2>{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}<button class="btn btn-primary" type="submit" name="profile">ذخیره</button></form>
+  <form class="panel" method="post" novalidate autocomplete="off">{% csrf_token %}<h2>تغییر رمز عبور</h2>{% for f in pw_form %}{% include "dashboard/components/field.html" %}{% endfor %}<button class="btn btn-primary" type="submit" name="password">تغییر رمز عبور</button></form>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% include "components/section_open.html" %}
+  <div class="container"><div class="banner layout-{{ s.layout|default:'side' }}"{% if style.animation != 'none' %} data-animate="{{ style.animation|default:'fade-up' }}"{% endif %}>
+    <div class="banner-media{% if s.layout != 'overlay' %} ratio{% endif %}"{% if s.layout != 'overlay' %} style="aspect-ratio:4/3"{% endif %}>{% include "components/media.html" with m=s.media poster=s.poster %}</div>
+    <div class="banner-text">
+      {% if s.eyebrow %}<p class="eyebrow">{{ s.eyebrow }}</p>{% endif %}
+      {% if s.title %}<h2>{{ s.title }}</h2>{% endif %}
+      {% if s.subtitle %}<p class="lead" style="color:inherit">{{ s.subtitle }}</p>{% endif %}
+      {% if s.body %}<p>{{ s.body|linebreaksbr }}</p>{% endif %}
+      {% include "components/cta_buttons.html" %}
+    </div>
+  </div></div>
+</section>

@@ -1,0 +1,9 @@
+[Unit]
+Description=Horsheed scheduled publishing
+
+[Service]
+Type=oneshot
+User=horsheed
+WorkingDirectory=/srv/horsheed/app
+EnvironmentFile=/srv/horsheed/app/.env
+ExecStart=/srv/horsheed/venv/bin/python manage.py publish_scheduled

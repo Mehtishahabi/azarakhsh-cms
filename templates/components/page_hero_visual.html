@@ -1,0 +1,10 @@
+<section class="page-hero-visual hv-{{ height }}">
+  <div class="page-hero-visual__media" aria-hidden="true">{% include "components/n3_media.html" with m=media mobile=mobile %}</div>
+  <div class="page-hero-visual__content">
+    <div class="n3-glass page-hero-visual__glass">
+      <h1 class="n3-h1" dir="auto">{{ heading }}</h1>
+      {% if sub %}<p dir="auto">{{ sub }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+{% if seo.breadcrumbs %}<div class="container page-hero-visual__crumbs">{% include "components/breadcrumbs.html" %}</div>{% endif %}

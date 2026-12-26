@@ -1,0 +1,14 @@
+{% include "components/font_face.html" with fam=s.d_title_font %}{% include "components/font_face.html" with fam=s.d_text_font %}<section class="cine-s cine-cta{% if s.media %} has-media{% endif %}{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}"{% if style.anchor %} id="{{ style.anchor }}"{% endif %} style="{% cine_vars s %}" data-section="{{ section_id }}">
+  {% if s.media %}{% include "themes/cinematic/media.html" with eager=False %}{% endif %}
+  <div class="cine-wrap cine-cta__inner" data-cine-reveal>
+    {% if s.eyebrow %}<p class="cine-eyebrow"><span dir="auto">{{ s.eyebrow }}</span></p>{% endif %}
+    {% if s.title %}<h2 class="cine-title"><span dir="auto">{{ s.title }}</span></h2>{% endif %}
+    {% if s.subtitle %}<p class="cine-lead"><span dir="auto">{{ s.subtitle }}</span></p>{% endif %}
+    {% if s.cta_text and s.cta_link or s.cta2_text and s.cta2_link %}
+    <div class="cine-actions">
+      {% if s.cta_text and s.cta_link %}<a class="cine-btn" href="{{ s.cta_link }}"><span dir="auto">{{ s.cta_text }}</span></a>{% endif %}
+      {% if s.cta2_text and s.cta2_link %}<a class="cine-btn cine-btn--ghost" href="{{ s.cta2_link }}"><span dir="auto">{{ s.cta2_text }}</span></a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>

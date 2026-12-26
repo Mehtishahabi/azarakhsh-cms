@@ -1,0 +1,22 @@
+.env
+*.pyc
+__pycache__/
+db.sqlite3
+/media/
+/private_media/
+/staticfiles/
+/logs/
+/backups/
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
+# third-party reference CSS kept locally for analysis only
+/docs/reference/css/
+# Third-party reference copies (not ours to publish)
+/nutella.html
+/docs/reference/
+# Vercel
+.vercel/
+.env*.local

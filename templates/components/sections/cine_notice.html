@@ -1,0 +1,8 @@
+<aside class="cine-s cine-notice{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}" data-cine-notice="{{ section_id }}-{{ s.version|default:1 }}" aria-label="{{ s.title }}">
+  <button type="button" class="cine-notice__close" data-cine-notice-close aria-label="بستن اطلاعیه">{% icon "close" 16 %}</button>
+  <div class="cine-notice__row">
+    {% if s.image %}<img src="{{ s.image.thumb_url|default:s.image.url }}" alt="" width="48" height="48" loading="lazy">{% endif %}
+    <p><strong><span dir="auto">{{ s.title }}</span></strong>{% if s.text %}<br><span dir="auto">{{ s.text }}</span>{% endif %}</p>
+  </div>
+  {% if s.cta_text and s.cta_link %}<a class="cine-notice__cta" href="{{ s.cta_link }}"><span dir="auto">{{ s.cta_text }}</span></a>{% endif %}
+</aside>

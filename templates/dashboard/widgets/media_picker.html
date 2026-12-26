@@ -1,0 +1,16 @@
+<div class="picker-widget" data-media-picker data-kind="{{ widget.kind }}" data-name="{{ widget.name }}" data-multiple="{% if widget.multiple %}1{% else %}0{% endif %}">
+{% if widget.multiple %}
+  <div class="picker-multi">{% for a in widget.assets %}<span class="preview"><span>{% if a.thumb_url %}<img src="{{ a.thumb_url }}" alt="">{% else %}{{ a.get_kind_display }}{% endif %}</span><input type="hidden" name="{{ widget.name }}" value="{{ a.pk }}"><button type="button" class="btn btn-sm btn-danger" data-remove aria-label="حذف">×</button></span>{% endfor %}</div>
+  <button type="button" class="btn btn-sm" data-pick style="margin-top:.5rem">+ افزودن از کتابخانه</button>
+{% else %}
+  {% with a=widget.assets.0 %}
+  <div class="picker">
+    <span class="preview">{% if a %}{% if a.thumb_url %}<img src="{{ a.thumb_url }}" alt="">{% else %}<span>{{ a.get_kind_display }}</span>{% endif %}<span class="badge-kind">{{ a.get_kind_display }}</span>{% else %}<span>بدون فایل</span>{% endif %}</span>
+    <input type="hidden" name="{{ widget.name }}" value="{{ a.pk|default:'' }}" id="{{ widget.attrs.id }}">
+    <button type="button" class="btn btn-sm" data-pick>انتخاب از کتابخانه</button>
+    <button type="button" class="btn btn-sm btn-danger" data-clear>حذف</button>
+    {% if a %}<small class="muted">{{ a.title }}</small>{% endif %}
+  </div>
+  {% endwith %}
+{% endif %}
+</div>

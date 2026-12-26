@@ -1,0 +1,39 @@
+{% if slider and slides %}
+<section class="slider s-{{ type }}{% if not slider.overlay %} no-overlay{% endif %}{% if slider.height == 'auto' %} h-auto{% endif %}{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}" data-section="{{ section_id }}" data-slider data-autoplay="{{ slider.autoplay|yesno:'1,0' }}" data-loop="{{ slider.loop|yesno:'1,0' }}" data-transition="{{ slider.transition }}" style="--slider-h:{{ slider.height }};--slider-h-mobile:{{ slider.mobile_height }};--speed:{{ slider.speed }}ms" aria-roledescription="carousel" aria-label="{{ s.title|default:slider.title }}" tabindex="0"{% if style.anchor %} id="{{ style.anchor }}"{% endif %}>
+  {% if s.title %}<h2 class="sr-only">{{ s.title }}</h2>{% endif %}
+  <div class="slides">
+  {% for sl in slides %}
+    <div class="slide{% if forloop.first %} is-active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} از {{ slides|length }}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}" data-duration="{{ sl.duration }}" style="--overlay:{{ sl.overlay_opacity|percent_to_ratio }}">
+      <div class="slide-media">
+        {% if sl.media and sl.media.kind == "video" %}
+          <video data-src="{{ sl.media.playback_url }}"{% if sl.mobile_media and sl.mobile_media.kind == "video" %} data-src-mobile="{{ sl.mobile_media.playback_url }}"{% endif %}{% if sl.poster %} poster="{{ sl.poster.url }}"{% elif sl.media.poster %} poster="{{ sl.media.poster.url }}"{% endif %}{% if sl.video_muted %} muted{% endif %} playsinline{% if sl.video_loop %} loop data-loop="1"{% endif %} preload="{% if forloop.first %}metadata{% else %}none{% endif %}" data-autoplay="{{ sl.video_autoplay|yesno:'1,0' }}" aria-hidden="true" disablepictureinpicture></video>
+        {% elif sl.media %}{% picture sl.media "" "100vw" forloop.first %}
+        {% elif sl.poster %}{% picture sl.poster "" "100vw" forloop.first %}
+        {% else %}<div class="media-fallback"></div>{% endif %}
+      </div>
+      <div class="container slide-content pos-{{ sl.text_position }}{% if sl.text_color == 'dark' %} text-dark{% endif %}">
+        <div class="hero-text">
+          {% if sl.eyebrow %}<p class="eyebrow">{{ sl.eyebrow }}</p>{% endif %}
+          {% if sl.title %}{% if is_first and forloop.first %}<h1>{{ sl.title }}</h1>{% else %}<h2>{{ sl.title }}</h2>{% endif %}{% endif %}
+          {% if sl.description %}<p>{{ sl.description|linebreaksbr }}</p>{% endif %}
+          {% if sl.cta_text and sl.cta_link %}<div class="hero-actions"><a class="btn btn-gold" href="{{ sl.cta_link }}">{{ sl.cta_text }} {% icon "arrow-left" 18 %}</a></div>{% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+  {% if slides|length > 1 %}
+  <div class="slider-controls"><div class="container">
+    {% if slider.display == "tabs" %}
+      <div class="slider-tabs" role="tablist" aria-label="انتخاب اسلاید">{% for sl in slides %}<button type="button" role="tab" data-goto="{{ forloop.counter0 }}" aria-selected="{{ forloop.first|yesno:'true,false' }}">{{ sl.tab_label|default:sl.title|default:forloop.counter }}<span class="progress"></span></button>{% endfor %}</div>
+    {% elif slider.show_pagination %}
+      <div class="slider-dots">{% for sl in slides %}<button type="button" data-goto="{{ forloop.counter0 }}" aria-current="{{ forloop.first|yesno:'true,false' }}" aria-label="اسلاید {{ forloop.counter }}"></button>{% endfor %}</div>
+    {% endif %}
+    <div class="slider-arrows">
+      {% if slider.autoplay %}<button type="button" data-pause aria-pressed="false"><span class="lbl-pause">{% icon "pause" 18 "icon" "توقف" %}</span><span class="lbl-play" hidden>{% icon "play" 18 "icon" "پخش" %}</span></button>{% endif %}
+      {% if slider.show_arrows %}<button type="button" data-prev>{% icon "chevron-right" 22 "icon" "اسلاید قبلی" %}</button><button type="button" data-next>{% icon "chevron-left" 22 "icon" "اسلاید بعدی" %}</button>{% endif %}
+    </div>
+  </div></div>
+  {% endif %}
+</section>
+{% elif preview %}<div class="section-error">اسلایدر انتخاب نشده یا اسلاید منتشرشده‌ای ندارد.</div>{% endif %}

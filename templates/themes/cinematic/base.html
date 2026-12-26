@@ -1,0 +1,38 @@
+{% load static %}<!doctype html>
+<html lang="fa" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "components/seo/meta.html" %}
+  <meta name="theme-color" content="{{ theme.color_primary_dark }}">
+  {% if site.favicon %}<link rel="icon" href="{{ site.favicon.url }}">{% endif %}
+  <link rel="stylesheet" href="{% static_v 'css/fonts.css' %}">
+  {# Shared component styles keep CMS sections without a cinematic template rendering correctly (fallback). #}
+  <link rel="stylesheet" href="{% static_v 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static_v 'css/n3.css' %}">
+  <link rel="stylesheet" href="{% static_v 'css/themes/cinematic-sections.css' %}">
+  <link rel="stylesheet" href="{% static_v 'css/themes/cinematic.css' %}">
+  <link rel="stylesheet" href="{% static_v 'css/themes/cinematic-light.css' %}">
+  <link rel="stylesheet" href="{% static_v 'css/themes/cinematic-pages.css' %}">
+  {% include "components/theme_style.html" %}
+  {% block head %}{% endblock %}
+</head>
+<body class="n3 theme-cine{% if is_home and site.transparent_header_on_home %} cine-has-overlay-header{% endif %} {% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+  {% if is_preview %}<div class="preview-bar" role="status">حالت پیش‌نمایش — این نسخه برای عموم قابل مشاهده نیست.</div>{% endif %}
+  {% include "themes/cinematic/header.html" %}
+  <main id="main-content" class="cine-main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "themes/cinematic/footer.html" %}
+  {% if messages %}
+  <div class="messages" role="status" aria-live="polite">
+    {% for m in messages %}<div class="alert alert-{{ m.tags }}">{{ m }}</div>{% endfor %}
+  </div>
+  {% endif %}
+  <script src="{% static_v 'js/site.js' %}" defer></script>
+  <script src="{% static_v 'js/n3.js' %}" defer></script>
+  <script src="{% static_v 'js/themes/cinematic.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

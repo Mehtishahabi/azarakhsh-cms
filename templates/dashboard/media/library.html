@@ -1,0 +1,36 @@
+{% extends "dashboard/base.html" %}
+{% block title %}کتابخانه رسانه{% endblock %}
+{% block content %}
+<div class="page-head"><h1>کتابخانه رسانه</h1><a class="btn" href="{% url 'dashboard:media_folders_list' %}">دسته‌بندی‌ها</a></div>
+{% if can_upload %}
+<div class="panel">
+  <div class="dropzone" data-dropzone>
+    <p>فایل‌ها را اینجا رها کنید یا</p>
+    <label class="btn btn-primary">انتخاب فایل<input type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.m4v,.webm,.mov,.pdf"></label>
+    <p class="muted" style="margin:.6rem 0 0;font-size:.82rem">تصویر: JPG/PNG/WebP/GIF — ویدیو: MP4/WebM/MOV — سند: PDF. محتوای واقعی فایل بررسی می‌شود و فایل‌های تکراری شناسایی می‌شوند.</p>
+    <div style="max-width:320px;margin:.8rem auto 0"><label class="sr-only" for="up-folder">دسته‌بندی</label><select id="up-folder" class="input" name="folder"><option value="">بدون دسته‌بندی</option>{% for f in folders %}<option value="{{ f.pk }}">{{ f }}</option>{% endfor %}</select></div>
+    <div class="progress" hidden><span></span></div>
+  </div>
+</div>
+{% endif %}
+<div class="panel">
+  <form class="filters" method="get">
+    <input class="input" type="search" name="q" value="{{ request.GET.q }}" placeholder="جست‌وجو در عنوان، Alt، نام فایل…" aria-label="جست‌وجو">
+    <select class="input" name="kind" aria-label="نوع"><option value="">همه انواع</option>{% for v, l in kinds %}<option value="{{ v }}"{% if request.GET.kind == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <select class="input" name="folder" aria-label="دسته‌بندی"><option value="">همه دسته‌ها</option>{% for f in folders %}<option value="{{ f.pk }}"{% if request.GET.folder == f.pk|stringformat:"s" %} selected{% endif %}>{{ f }}</option>{% endfor %}</select>
+    <button class="btn" type="submit" data-no-loading>اعمال</button>
+  </form>
+  {% if page_obj.object_list %}
+  <div class="media-grid">
+    {% for a in page_obj %}
+    <a class="media-tile" href="{% url 'dashboard:media_detail' a.pk %}">
+      <span class="kind">{{ a.get_kind_display }}</span>
+      <span class="thumb">{% if a.thumb_url %}<img src="{{ a.thumb_url }}" alt="{{ a.alt_text }}" loading="lazy">{% else %}{% if a.kind == 'video' %}{% icon "video" 36 %}{% else %}{% icon "file" 36 %}{% endif %}{% endif %}</span>
+      <span class="cap">{{ a.title }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% include "dashboard/components/pagination.html" %}
+  {% else %}<div class="empty">{% icon "image" 40 %}<p>رسانه‌ای یافت نشد.</p></div>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+<footer class="n3-footer">
+  <div class="n3-container n3-footer__container">
+    <div class="n3-footer__share">
+      {% if site.footer_about %}<p class="n3-footer__about" dir="auto">{{ site.footer_about|linebreaksbr }}</p>{% endif %}
+      <a href="/" class="n3-footer__logo" aria-label="{{ site.site_name_fa }}">
+        {% if site.footer_logo %}<img src="{{ site.footer_logo.url }}" alt="{{ site.site_name_fa }}" loading="lazy" width="{{ site.footer_logo.width|default:270 }}" height="{{ site.footer_logo.height|default:70 }}">
+        {% elif site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.site_name_fa }}" loading="lazy" width="{{ site.logo.width|default:270 }}" height="{{ site.logo.height|default:70 }}">
+        {% else %}<span class="n3-footer__wordmark">{{ site.site_name_fa }}</span>{% endif %}
+      </a>
+      {% if site.footer_show_social and social_links %}
+      <div class="n3-footer__socials">{% for s in social_links %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{% if s.custom_icon %}<img class="social-custom-icon" src="{{ s.custom_icon.file.url }}" alt="{{ s.name }}" width="22" height="22" loading="lazy">{% else %}{% icon s.icon 22 "icon" s.name %}{% endif %}</a>{% endfor %}</div>
+      {% endif %}
+    </div>
+    {% if site.footer_show_contact %}
+    <div class="n3-footer__buttons">
+      <a class="n3-btn n3-btn--outline-small" href="{% url 'contacts:contact' %}"><span class="n3-btn__text"><span>تماس با ما</span></span></a>
+      {% if site.phone %}<a class="n3-btn n3-btn--outline-small" href="tel:{{ site.phone }}"><span class="n3-btn__text"><span dir="ltr">{{ site.phone|fa_digits }}</span></span></a>{% endif %}
+    </div>
+    {% endif %}
+    {% if site.footer_show_menu and menus.footer %}
+    <nav class="n3-footer__menu" aria-label="منوی فوتر">
+      <ul>{% for item in menus.footer %}<li><a href="{{ item.get_url }}" dir="auto">{{ item.title }}</a></li>{% endfor %}</ul>
+    </nav>
+    {% endif %}
+    <div class="n3-footer__copyright">
+      <div class="n3-footer__copyright-text">
+        <span dir="auto">© {{ site.copyright_html }}</span>
+        {% if site.show_developer_credit %}<span class="dev-credit"><a href="{{ site.developer_credit_url }}" target="_blank" rel="noopener">{{ site.developer_credit_text }}</a></span>{% endif %}
+      </div>
+      {% if menus.legal %}<ul class="n3-footer__legal">{% for item in menus.legal %}<li><a href="{{ item.get_url }}" dir="auto">{{ item.title }}</a></li>{% endfor %}</ul>{% endif %}
+    </div>
+  </div>
+</footer>

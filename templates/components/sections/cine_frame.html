@@ -1,0 +1,8 @@
+{% include "components/font_face.html" with fam=s.d_title_font %}{% include "components/font_face.html" with fam=s.d_text_font %}<section class="cine-s cine-frame-wrap{% if s.inset %} is-inset{% endif %}{% if style.hide_on_mobile %} hide-mobile{% endif %}{% if style.hide_on_desktop %} hide-desktop{% endif %}"{% if style.anchor %} id="{{ style.anchor }}"{% endif %} style="{% cine_vars s %}" data-section="{{ section_id }}">
+  <div class="cine-frame pos-{{ s.text_position|default:'center' }}" style="--h:{{ s.height|default:'90' }}">
+    {% include "themes/cinematic/media.html" with eager=False %}
+    <div class="cine-frame__content cine-wrap" data-cine-reveal>
+      <div class="cine-frame__text">{% include "themes/cinematic/headline.html" with tag="h2" %}</div>
+    </div>
+  </div>
+</section>

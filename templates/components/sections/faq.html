@@ -1,0 +1,5 @@
+{% include "components/section_open.html" %}
+  <div class="container">{% include "components/section_head.html" %}
+    <div class="faq">{% for it in s.items %}<details{% if forloop.first %} open{% endif %}><summary>{{ it.question }}{% icon "chevron-down" 20 %}</summary><div class="answer prose">{{ it.answer|safe }}</div></details>{% endfor %}</div>
+  </div>
+</section>

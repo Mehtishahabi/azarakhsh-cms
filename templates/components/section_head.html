@@ -1,0 +1,5 @@
+{% if s.eyebrow or s.title or s.subtitle %}<header class="section-head"{% if style.animation != 'none' %} data-animate="{{ style.animation|default:'fade-up' }}"{% endif %}>
+  {% if s.eyebrow %}<p class="eyebrow">{{ s.eyebrow }}</p>{% endif %}
+  {% if s.title %}{% if is_first %}<h1>{{ s.title }}</h1>{% else %}<h2>{{ s.title }}</h2>{% endif %}{% endif %}
+  {% if s.subtitle %}<p class="lead">{{ s.subtitle|linebreaksbr }}</p>{% endif %}
+</header>{% endif %}

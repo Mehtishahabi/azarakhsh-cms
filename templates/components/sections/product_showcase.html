@@ -1,0 +1,20 @@
+{% include "components/section_open.html" %}
+  <div class="container">
+    {% include "components/section_head.html" %}
+    {% if tabs %}
+    <div data-tabs>
+      {% if tabs|length > 1 %}<div class="tabs-nav" role="tablist" aria-label="دسته‌بندی محصولات">{% for t in tabs %}<button type="button" role="tab" id="pt-{{ section_id }}-{{ forloop.counter }}" aria-controls="pp-{{ section_id }}-{{ forloop.counter }}" aria-selected="{{ forloop.first|yesno:'true,false' }}"{% if not forloop.first %} tabindex="-1"{% endif %}>{{ t.category.name }}</button>{% endfor %}</div>{% endif %}
+      {% for t in tabs %}
+      <div class="tab-panel" role="tabpanel" id="pp-{{ section_id }}-{{ forloop.counter }}" aria-labelledby="pt-{{ section_id }}-{{ forloop.counter }}"{% if not forloop.first %} hidden{% endif %}>
+        <div class="showcase">
+          {% if t.category.video %}<div class="ratio" style="min-height:320px">{% include "components/media.html" with m=t.category.video %}</div>{% endif %}
+          {% for p in t.products %}{% include "components/product_card.html" %}{% endfor %}
+        </div>
+        <p class="section-foot"><a class="btn btn-outline" href="{{ t.category.get_absolute_url }}">همه محصولات {{ t.category.name }}</a></p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="empty-state">هنوز محصولی منتشر نشده است.</p>{% endif %}
+    {% if s.cta_text and s.cta_link %}<div class="section-foot"><a class="btn btn-primary" href="{{ s.cta_link }}">{{ s.cta_text }}</a></div>{% endif %}
+  </div>
+</section>

@@ -1,0 +1,18 @@
+{% extends "frontend/base.html" %}
+{% load cms_tags %}
+{% block content %}
+{% page_hero category.name|default:"مقالات و اخبار" sub=category.description obj=category listing="blog" %}
+<section class="section"><div class="container">
+  <form method="get" role="search" style="display:flex;gap:.6rem;max-width:520px;margin-bottom:1.4rem"><label class="sr-only" for="blog-q">جست‌وجو در مقالات</label><input id="blog-q" class="input-plain" type="search" name="q" value="{{ q }}" placeholder="جست‌وجو در مقالات…"><button class="btn btn-primary" type="submit">جست‌وجو</button></form>
+  <nav class="chips" aria-label="دسته‌بندی مقالات">
+    <a class="chip{% if not category and not kind %} active{% endif %}" href="{% url 'blog:list' %}">همه</a>
+    <a class="chip{% if kind == 'news' %} active{% endif %}" href="{% url 'blog:list' %}?kind=news">اخبار</a>
+    <a class="chip{% if kind == 'article' %} active{% endif %}" href="{% url 'blog:list' %}?kind=article">مقالات</a>
+    {% for c in categories %}<a class="chip{% if category.pk == c.pk %} active{% endif %}" href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% endfor %}
+  </nav>
+  {% if page_obj.object_list %}
+  <div class="grid stagger" style="--cols:3">{% for a in page_obj %}{% include "components/article_card.html" %}{% endfor %}</div>
+  {% include "components/pagination.html" %}
+  {% else %}<div class="empty-state"><p>مطلبی یافت نشد.</p></div>{% endif %}
+</div></section>
+{% endblock %}

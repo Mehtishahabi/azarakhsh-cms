@@ -1,0 +1,49 @@
+{% extends "dashboard/base.html" %}
+{% load dashboard_tags %}
+{% block title %}{% if object %}{{ object }}{% else %}افزودن {{ crud.title_singular }}{% endif %}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:'|add:crud.name|add:'_list' %}">{{ crud.title }}</a> / {% if object %}{{ object }}{% else %}جدید{% endif %}</div>
+<div class="page-head">
+  <h1>{% if object %}{{ object }}{% else %}افزودن {{ crud.title_singular }}{% endif %}</h1>
+  <div class="actions">
+    {% if object.status %}{% status_badge object.status %}{% if object.is_scheduled %} <span class="status st-approved">زمان‌بندی: {{ object.publish_at|jdate:"time" }}</span>{% endif %}{% endif %}
+    {% if object.get_absolute_url and object.is_live %}<a class="btn btn-sm" href="{{ object.get_absolute_url }}" target="_blank" rel="noopener">{% icon "eye" 15 %} مشاهده</a>{% endif %}
+    {% block head_actions %}{% endblock %}
+  </div>
+</div>
+{% if object and not editable %}<div class="alert alert-warning">این مورد منتشر شده است و ویرایش آن نیازمند مجوز انتشار است. فرم در حالت فقط‌خواندنی است.</div>{% endif %}
+{% block before_form %}{% endblock %}
+<div class="cols-main">
+  <div>
+    <form method="post" enctype="multipart/form-data" novalidate id="main-form">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+      <div class="panel" data-tabs>
+        {% if tabs|length > 1 %}<div class="tabs" role="tablist">{% for title, fields, is_seo in tabs %}<button type="button" role="tab" aria-selected="{{ forloop.first|yesno:'true,false' }}">{{ title }}</button>{% endfor %}</div>{% endif %}
+        {% for title, fields, is_seo in tabs %}
+        <div role="tabpanel"{% if not forloop.first %} hidden{% endif %}>
+          {% if is_seo %}<div class="form-row full"><span class="form-label">پیش‌نمایش تقریبی نتیجه جست‌وجو</span><div class="serp"><div class="u">{{ SITE_URL }}{{ object.get_absolute_url|default:"/…" }}</div><div class="t"></div><div class="d"></div></div><div class="help">عنوان حدود ۵۰ تا ۶۰ و توضیحات حدود ۱۲۰ تا ۱۶۰ کاراکتر توصیه می‌شود. این راهنما تضمینی برای رتبه نیست.</div></div>{% endif %}
+          <div class="form-grid">{% for f in fields %}{% include "dashboard/components/field.html" %}{% endfor %}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% block extra_panels %}{% endblock %}
+      {% if editable %}<div class="form-actions"><button class="btn btn-primary" type="submit" name="save_continue">ذخیره</button><button class="btn" type="submit">ذخیره و بازگشت</button><a class="btn" href="{% url 'dashboard:'|add:crud.name|add:'_list' %}">انصراف</a></div>{% endif %}
+    </form>
+    {% block after_form %}{% endblock %}
+  </div>
+  <aside>
+    {% if object %}
+    {% if transitions %}<div class="panel"><h2>گردش کار انتشار</h2><div class="actions">{% for key, label in transitions %}<form class="inline" method="post" action="{% url 'dashboard:'|add:crud.name|add:'_transition' object.pk key %}"{% if key == 'unpublish' or key == 'archive' %} data-confirm="از {{ label }} اطمینان دارید؟"{% endif %}>{% csrf_token %}<button class="btn {% if key == 'publish' %}btn-primary{% endif %}" type="submit">{{ label }}</button></form>{% endfor %}</div></div>{% endif %}
+    <div class="panel"><h2>اطلاعات</h2><ul class="list-plain">
+      {% if object.created_at %}<li><span>ایجاد</span><span>{{ object.created_at|jdate:"time" }}</span></li>{% endif %}
+      {% if object.created_by %}<li><span>ایجادکننده</span><span>{{ object.created_by.display_name }}</span></li>{% endif %}
+      {% if object.updated_at %}<li><span>آخرین ویرایش</span><span>{{ object.updated_at|jdate:"time" }}</span></li>{% endif %}
+      {% if object.updated_by %}<li><span>ویرایش‌کننده</span><span>{{ object.updated_by.display_name }}</span></li>{% endif %}
+      {% if object.published_at %}<li><span>انتشار</span><span>{{ object.published_at|jdate:"time" }}</span></li>{% endif %}
+    </ul></div>
+    {% block side %}{% endblock %}
+    {% if can_delete %}<div class="panel"><form method="post" action="{% url 'dashboard:'|add:crud.name|add:'_delete' object.pk %}" data-confirm="«{{ object }}» حذف شود؟ این عملیات قابل بازگشت نیست.">{% csrf_token %}<button class="btn btn-danger" type="submit">{% icon "trash" 16 %} حذف {{ crud.title_singular }}</button></form></div>{% endif %}
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

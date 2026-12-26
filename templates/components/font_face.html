@@ -1,0 +1,1 @@
+{% if fam %}<style>{% for f in fam.files.all %}@font-face{font-family:'{{ fam.name }}';src:url('{{ f.file.url }}') format('{{ f.format }}');font-weight:{{ f.weight }};font-style:{{ f.style }};font-display:swap;}{% endfor %}</style>{% endif %}

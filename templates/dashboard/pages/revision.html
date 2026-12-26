@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% load dashboard_tags %}
+{% block title %}نسخه صفحه{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'dashboard:page_builder' page.pk %}">{{ page.title }}</a> / نسخه {{ revision.created_at|jdate:"time" }}</div>
+<div class="page-head"><h1>{{ revision.note|default:"نسخه" }} — {{ revision.created_at|jdate:"time" }}</h1>
+{% if request.user|can_do:"pages:edit" %}<form method="post" action="{% url 'dashboard:revision_restore' page.pk revision.pk %}" data-confirm="محتوای فعلی پیش‌نویس با این نسخه جایگزین شود؟ (نسخه فعلی قبل از جایگزینی ذخیره می‌شود)">{% csrf_token %}<button class="btn btn-primary" type="submit">{% icon "undo" 16 %} بازگردانی این نسخه</button></form>{% endif %}</div>
+<div class="panel"><p>ثبت‌کننده: {{ revision.created_by.display_name|default:"سیستم" }} — وضعیت در آن زمان: {% status_badge revision.snapshot.status %}</p>
+<h2>بخش‌ها</h2><ol>{% for s in revision.snapshot.sections %}<li>{{ s.name }} <span class="muted">({{ s.type }}){% if not s.style %}{% endif %}</span></li>{% empty %}<li class="muted">بدون بخش</li>{% endfor %}</ol>
+<details><summary>داده کامل (JSON)</summary><pre style="direction:ltr;white-space:pre-wrap;font-size:.8rem">{{ snapshot_json }}</pre></details></div>
+{% endblock %}

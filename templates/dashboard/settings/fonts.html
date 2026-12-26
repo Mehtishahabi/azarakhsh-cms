@@ -1,0 +1,18 @@
+{% extends "dashboard/base.html" %}
+{% load dashboard_tags %}
+{% block title %}فونت‌ها{% endblock %}
+{% block content %}
+<div class="page-head"><h1>فونت‌ها</h1><a class="btn" href="{% url 'dashboard:theme' %}">انتخاب فونت سایت</a></div>
+<div class="alert alert-info">فونت اختصاصی پروژه را اینجا تعریف و فایل هر وزن موجود (woff2 ترجیحاً) را آپلود کنید. فقط وزن‌هایی که فایل دارند استفاده می‌شوند. سپس در «رنگ‌ها و تایپوگرافی» آن را انتخاب کنید.</div>
+<div class="cols-main">
+  <div class="panel">
+    <table class="data"><thead><tr><th>نام</th><th>وزن‌های موجود</th><th></th></tr></thead><tbody>
+    {% for fam in families %}<tr><td><strong>{{ fam.name }}</strong></td><td>{% for ff in fam.files.all %}<span class="status">{{ ff.weight }}{% if ff.style == 'italic' %} i{% endif %}</span> {% empty %}<span class="muted">فایلی آپلود نشده</span>{% endfor %}</td><td><a class="btn btn-sm" href="{% url 'dashboard:font_detail' fam.pk %}">مدیریت</a></td></tr>
+    {% empty %}<tr><td colspan="3" class="empty">فونتی تعریف نشده است؛ سایت از فونت جایگزین سیستم استفاده می‌کند.</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+  {% if request.user|can_do:"fonts:create" %}
+  <form class="panel" method="post" novalidate>{% csrf_token %}<h2>تعریف فونت جدید</h2>{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}<button class="btn btn-primary" type="submit">ایجاد</button></form>
+  {% endif %}
+</div>
+{% endblock %}

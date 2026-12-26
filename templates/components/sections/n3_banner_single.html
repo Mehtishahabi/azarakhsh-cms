@@ -1,0 +1,16 @@
+{% include "components/n3_open.html" %}
+  <div class="n3-container">
+    <div class="n3-banner-single n3-banner-single--{{ s.align|default:'start' }} n3-text-{{ s.text_align|default:'auto' }}">
+      <div class="n3-banner-single__content">
+        <div class="n3-card-banner">
+          <div class="n3-card-banner__content">
+            {% if s.title %}<h3 class="n3-h4-title n3-card-banner__title" dir="auto">{{ s.title }}</h3>{% endif %}
+            {% if s.text %}<div class="n3-card-banner__text" dir="auto"><p>{{ s.text|linebreaksbr }}</p></div>{% endif %}
+          </div>
+          <div class="n3-card-banner__cta">{% include "components/n3_button.html" with text=s.cta_text link=s.cta_link %}</div>
+        </div>
+      </div>
+      <div class="n3-banner-single__background">{% include "components/n3_media.html" with m=s.media mobile=s.mobile_media poster=s.poster %}</div>
+    </div>
+  </div>
+</section>

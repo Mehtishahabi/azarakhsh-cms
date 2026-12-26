@@ -1,0 +1,13 @@
+{% include "components/section_open.html" %}
+  <div class="container">
+    {% include "components/section_head.html" %}
+    <div class="grid gallery-grid stagger" style="--cols:{{ s.columns|default:3 }}">
+      {% for it in s.items %}{% if it.media %}
+      <figure data-animate="fade-up">
+        <div class="ratio" style="aspect-ratio:4/3">{% include "components/media.html" with m=it.media poster=it.poster controls=True %}</div>
+        {% if it.title or it.caption %}<figcaption>{% if it.title %}<strong>{{ it.title }}</strong><br>{% endif %}{{ it.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>

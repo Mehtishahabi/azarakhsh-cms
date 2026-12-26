@@ -1,0 +1,93 @@
+{% extends "frontend/base.html" %}
+{% block content %}
+<div class="container pd-crumbs">{% include "components/breadcrumbs.html" %}</div>
+
+<section class="pd-top"><div class="container pd-top__grid">
+  {# Media viewer: main image + gallery share one lightbox group #}
+  <div class="pd-viewer" data-lightbox-group>
+    <div class="pd-stage">
+      {% if product.main_image %}
+      <button type="button" class="pd-stage__item is-active" data-lightbox data-index="0" data-src="{{ product.main_image.url }}" data-kind="image" aria-label="بزرگ‌نمایی تصویر">
+        {% picture product.main_image "" "(min-width: 1024px) 50vw, 100vw" True %}
+      </button>
+      {% else %}<div class="pd-stage__item is-active"><div class="media-fallback"></div></div>{% endif %}
+      {% for g in gallery %}
+      <button type="button" class="pd-stage__item" data-lightbox data-index="{{ forloop.counter }}" data-src="{{ g.media.playback_url }}" data-kind="{{ g.media.kind }}"{% if g.media.poster %} data-poster="{{ g.media.poster.url }}"{% endif %} aria-label="بزرگ‌نمایی رسانه {{ forloop.counter|fa_digits }}">
+        {% if g.media.kind == "video" %}{% if g.media.poster %}{% picture g.media.poster "" "(min-width: 1024px) 50vw, 100vw" %}{% else %}<div class="media-fallback"></div>{% endif %}<span class="pd-play">{% icon "play" 22 %}</span>
+        {% else %}{% picture g.media "" "(min-width: 1024px) 50vw, 100vw" %}{% endif %}
+      </button>
+      {% endfor %}
+      {% if product.is_featured %}<span class="pd-badge">ویژه</span>{% endif %}
+      <span class="pd-zoom" aria-hidden="true">{% icon "search" 18 %}</span>
+    </div>
+    {% if gallery %}
+    <div class="pd-thumbs" role="tablist" aria-label="تصاویر محصول">
+      {% if product.main_image %}<button type="button" class="pd-thumb is-active" data-thumb="0" aria-label="تصویر ۱">{% picture product.main_image "" "96px" %}</button>{% endif %}
+      {% for g in gallery %}
+      <button type="button" class="pd-thumb" data-thumb="{{ forloop.counter }}" aria-label="رسانه {{ forloop.counter|add:1|fa_digits }}">
+        {% if g.media.kind == "video" %}{% if g.media.poster %}{% picture g.media.poster "" "96px" %}{% endif %}<span class="pd-play pd-play--sm">{% icon "play" 14 %}</span>{% else %}{% picture g.media "" "96px" %}{% endif %}
+      </button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="pd-info">
+    {% if product.category %}<a class="post-pill post-pill--soft" href="{{ product.category.get_absolute_url }}"><span dir="auto">{{ product.category.name }}</span></a>{% endif %}
+    <h1 class="pd-title" dir="auto">{{ product.name }}</h1>
+    {% if product.short_description %}<p class="pd-lead" dir="auto">{{ product.short_description }}</p>{% endif %}
+    {% if features %}
+    <ul class="pd-features">{% for f in features %}<li><span class="pd-features__icon">{% icon f.icon 20 %}</span><span dir="auto">{{ f.title }}</span></li>{% endfor %}</ul>
+    {% endif %}
+    <div class="pd-actions">
+      {% if product.cta_consultation %}<a class="btn btn-primary" href="#inquiry">{% icon "phone" 18 %} درخواست مشاوره</a>{% endif %}
+      {% if product.catalog %}<a class="btn btn-outline" href="{{ product.catalog.url }}" download>{% icon "download" 18 %} دریافت کاتالوگ</a>{% elif product.cta_catalog %}<a class="btn btn-outline" href="#inquiry">{% icon "file" 18 %} درخواست کاتالوگ</a>{% endif %}
+    </div>
+  </div>
+</div></section>
+
+{% if product.description or specs or product.applications or product.benefits or product.video %}
+<section class="pd-content"><div class="container pd-content__grid">
+  {% if product.description %}
+  <article class="pd-card pd-card--wide">
+    <h2 class="pd-card__title">{% icon "file" 20 %} معرفی محصول</h2>
+    <div class="prose post-body" data-auto-dir>{{ product.description|safe }}</div>
+  </article>
+  {% endif %}
+  {% if specs %}
+  <article class="pd-card{% if not product.applications and not product.benefits %} pd-card--wide{% endif %}">
+    <h2 class="pd-card__title">{% icon "gear" 20 %} مشخصات فنی</h2>
+    <dl class="pd-specs">{% for s in specs %}<div><dt dir="auto">{{ s.name }}</dt><dd><bdi>{{ s.value|fa_digits }}</bdi>{% if s.unit %} <span>{{ s.unit }}</span>{% endif %}</dd></div>{% endfor %}</dl>
+  </article>
+  {% endif %}
+  {% if product.applications or product.benefits %}
+  <div class="pd-stack">
+    {% if product.applications %}<article class="pd-card"><h2 class="pd-card__title">{% icon "layers" 20 %} کاربردها</h2><div class="pd-checklist" data-auto-dir>{{ product.applications|safe }}</div></article>{% endif %}
+    {% if product.benefits %}<article class="pd-card"><h2 class="pd-card__title">{% icon "star" 20 %} مزایا</h2><div class="pd-checklist" data-auto-dir>{{ product.benefits|safe }}</div></article>{% endif %}
+  </div>
+  {% endif %}
+  {% if product.video %}
+  <div class="pd-card pd-card--wide pd-video">{% include "components/media.html" with m=product.video controls=True %}</div>
+  {% endif %}
+</div></section>
+{% endif %}
+
+<section class="pd-inquiry" id="inquiry"><div class="container pd-inquiry__grid">
+  <div class="pd-inquiry__intro">
+    <span class="post-pill">{% icon "mail" 14 %} پاسخ‌گویی کارشناسان</span>
+    <h2>درخواست اطلاعات بیشتر</h2>
+    <p>برای دریافت مشاوره، قیمت یا کاتالوگ <bdi>«{{ product.name }}»</bdi> فرم را تکمیل کنید؛ کارشناسان ما با شما تماس می‌گیرند.</p>
+    <ul class="pd-inquiry__points">
+      <li>{% icon "check" 18 %} مشاوره تخصصی رایگان</li>
+      <li>{% icon "file" 18 %} ارسال کاتالوگ و مشخصات</li>
+      <li>{% icon "shield" 18 %} حفظ محرمانگی اطلاعات شما</li>
+    </ul>
+    {% if site.phone %}<a class="pd-inquiry__phone" href="tel:{{ site.phone }}">{% icon "phone" 18 %} <bdi>{{ site.phone|fa_digits }}</bdi></a>{% endif %}
+  </div>
+  <div class="pd-inquiry__card">
+    {% include "frontend/contact/_contact_form.html" with form=inquiry_form return_to=request.path %}
+  </div>
+</div></section>
+
+{% if related %}<section class="section post-related"><div class="container"><div class="post-related__head"><h2>محصولات مرتبط</h2><a class="post-pill post-pill--soft" href="{% url 'products:list' %}">همه محصولات {% icon "arrow-left" 14 %}</a></div><div class="grid" style="--cols:4">{% for p in related %}{% include "components/product_card.html" %}{% endfor %}</div></div></section>{% endif %}
+{% endblock %}

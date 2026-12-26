@@ -1,0 +1,9 @@
+{% include "components/section_open.html" %}
+  <div class="container"><div class="prose"{% if style.animation != 'none' %} data-animate="{{ style.animation|default:'fade-up' }}"{% endif %}{% if style.alignment == 'center' %} style="margin-inline:auto"{% endif %}>
+    {% if s.eyebrow %}<p class="eyebrow">{{ s.eyebrow }}</p>{% endif %}
+    {% if s.title %}{% if is_first %}<h1>{{ s.title }}</h1>{% else %}<h2>{{ s.title }}</h2>{% endif %}{% endif %}
+    {% if s.subtitle %}<p class="lead">{{ s.subtitle }}</p>{% endif %}
+    {% if s.body %}{{ s.body|linebreaks }}{% endif %}
+    {% include "components/cta_buttons.html" with primary="btn-primary" %}
+  </div></div>
+</section>

@@ -1,0 +1,10 @@
+{% if f.field.widget.input_type == "checkbox" and f|field_type == "CheckboxInput" %}
+<div class="form-row{% if f.errors %} has-error{% endif %}"><div class="check-row">{{ f }}<label for="{{ f.id_for_label }}">{{ f.label }}</label></div>{% if f.help_text %}<div class="help">{{ f.help_text|safe }}</div>{% endif %}{{ f.errors }}</div>
+{% else %}
+<div class="form-row{% if f.errors %} has-error{% endif %}{% if f|field_type == 'RichTextWidget' or f|field_type == 'Textarea' or f|field_type == 'CheckboxSelectMultiple' or f|field_type == 'MediaPickerWidget' %} full{% endif %}">
+  <label for="{{ f.id_for_label }}">{{ f.label }}{% if f.field.required %} <span style="color:var(--d-danger)" aria-hidden="true">*</span>{% endif %}</label>
+  {% if f|field_type == "CheckboxSelectMultiple" %}<div class="checks">{{ f }}</div>{% else %}{{ f }}{% endif %}
+  {% if f.help_text %}<div class="help">{{ f.help_text|safe }}</div>{% endif %}
+  {{ f.errors }}
+</div>
+{% endif %}

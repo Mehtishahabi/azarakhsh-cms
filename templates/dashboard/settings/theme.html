@@ -1,0 +1,45 @@
+{% extends "dashboard/base.html" %}
+{% block title %}ظاهر سایت{% endblock %}
+{% block content %}
+<div class="page-head"><h1>رنگ‌ها و تایپوگرافی</h1><a class="btn" href="{% url 'dashboard:fonts' %}">مدیریت فونت‌ها</a></div>
+<section class="panel" aria-labelledby="themes-title">
+  <h2 id="themes-title">قالب نمایش عمومی</h2>
+  <p class="muted" style="font-size:.85rem">تعویض قالب فقط نحوه نمایش را تغییر می‌دهد؛ صفحات، منوها، رسانه‌ها، تنظیمات و نسخه‌های منتشرشده حفظ می‌شوند. پیش‌نمایش برای بازدیدکنندگان دیده نمی‌شود.</p>
+  <div class="theme-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem">
+    {% for key, t in themes %}
+    <article class="panel" style="margin:0;border:2px solid {% if key == active_theme %}var(--color-primary){% else %}var(--d-border){% endif %}">
+      <h3 style="margin-top:0">{{ t.label }} {% if key == active_theme %}<span class="status st-published">فعال</span>{% endif %}</h3>
+      <p class="muted" style="font-size:.85rem">{{ t.description }}</p>
+      <div class="actions">
+        <a class="btn" href="{% url 'dashboard:theme_preview' key %}">پیش‌نمایش (دسکتاپ و موبایل)</a>
+        {% if key != active_theme %}
+        <form method="post" action="{% url 'dashboard:theme_activate' %}" data-confirm="قالب «{{ t.label }}» برای همه بازدیدکنندگان فعال شود؟">{% csrf_token %}
+          <input type="hidden" name="theme" value="{{ key }}"><button class="btn btn-primary" type="submit">{% if key == "n3" %}بازگشت به n3{% else %}فعال‌سازی{% endif %}</button>
+        </form>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+<div class="alert alert-info">تغییرات بلافاصله روی تمام صفحات سایت و پنل اعمال می‌شود. مقادیر فقط از محدوده‌های مجاز پذیرفته می‌شوند تا قالب آسیب نبیند. برای خوانایی، کنتراست متن و پس‌زمینه را حفظ کنید.</div>
+<form class="panel" method="post" data-confirm="رنگ‌ها و شعاع گوشه‌ها با قالب انتخابی جایگزین شوند؟">{% csrf_token %}
+  <h2>قالب‌های آماده</h2>
+  <div class="actions">{% for key, label in presets %}<button class="btn" type="submit" name="preset" value="{{ key }}">{{ label }}</button>{% endfor %}</div>
+</form>
+<form method="post" novalidate>{% csrf_token %}
+  <div class="cols-main">
+    <div class="panel"><div class="form-grid">{% for f in form %}{% include "dashboard/components/field.html" %}{% endfor %}</div></div>
+    <aside class="panel">
+      <h2>پیش‌نمایش</h2>
+      <div style="border-radius:var(--radius);overflow:hidden;border:1px solid var(--d-border)">
+        <div style="background:var(--color-primary);color:#fff;padding:1rem"><strong>رنگ اصلی</strong></div>
+        <div style="background:var(--color-primary-dark);color:#fff;padding:.6rem 1rem">رنگ اصلی تیره</div>
+        <div style="background:var(--color-surface);color:var(--color-text);padding:1rem;font-family:var(--font-body)"><h3 style="font-family:var(--font-heading)">نمونه تیتر</h3><p>نمونه متن بدنه با فونت انتخابی.</p><span style="display:inline-block;background:var(--color-secondary);color:#1a1405;padding:.5rem 1rem;border-radius:var(--radius-button);font-weight:700">رنگ دوم</span></div>
+      </div>
+      <p class="muted" style="font-size:.82rem">پیش‌نمایش پس از ذخیره به‌روز می‌شود.</p>
+    </aside>
+  </div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">ذخیره</button></div>
+</form>
+{% endblock %}

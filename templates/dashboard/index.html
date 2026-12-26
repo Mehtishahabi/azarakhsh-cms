@@ -1,0 +1,26 @@
+{% extends "dashboard/base.html" %}
+{% load dashboard_tags %}
+{% block title %}نمای کلی{% endblock %}
+{% block content %}
+<div class="page-head"><h1>سلام، {{ request.user.display_name }}</h1>
+  <div class="actions">
+    {% if request.user|can_do:"pages:create" %}<a class="btn" href="{% url 'dashboard:pages_create' %}">{% icon "plus" 15 %} صفحه جدید</a>{% endif %}
+    {% if request.user|can_do:"articles:create" %}<a class="btn" href="{% url 'dashboard:articles_create' %}">{% icon "plus" 15 %} مقاله جدید</a>{% endif %}
+    {% if request.user|can_do:"products:create" %}<a class="btn" href="{% url 'dashboard:products_create' %}">{% icon "plus" 15 %} محصول جدید</a>{% endif %}
+    {% if request.user|can_do:"media:create" %}<a class="btn" href="{% url 'dashboard:media_library' %}">{% icon "image" 15 %} آپلود رسانه</a>{% endif %}
+  </div>
+</div>
+{% for a in alerts %}<div class="alert alert-warning">{{ a }}</div>{% endfor %}
+{% if cards %}<div class="grid-cards">{% for label, value, url in cards %}<a class="stat-card" href="{% url url %}"><div class="v">{{ value|fa_digits }}</div><div class="l">{{ label }}</div></a>{% endfor %}</div>{% endif %}
+<div class="cols-2">
+  {% if views_chart %}<div class="panel"><div class="panel-head"><h2>بازدید ۳۰ روز اخیر</h2><span class="muted">{{ views_total|fa_digits }} بازدید</span></div>{% include "dashboard/components/bars.html" with series=views_chart %}</div>{% endif %}
+  {% if messages_chart %}<div class="panel"><h2>پیام‌های دریافتی (۳۰ روز)</h2>{% include "dashboard/components/bars.html" with series=messages_chart %}</div>{% endif %}
+  {% if published_chart %}<div class="panel"><h2>محتوای منتشرشده (۳۰ روز)</h2>{% include "dashboard/components/bars.html" with series=published_chart %}</div>{% endif %}
+  {% if pending is not None %}<div class="panel"><h2>محتوای منتظر انتشار</h2><ul class="list-plain">
+    {% for p in pending %}<li><span>{{ p }}</span>{% status_badge p.status %}</li>{% empty %}<li class="muted">موردی در انتظار نیست.</li>{% endfor %}
+    {% for a in scheduled %}<li><span>{{ a }}</span><span class="status st-approved">زمان‌بندی: {{ a.publish_at|jdate:"time" }}</span></li>{% endfor %}
+  </ul></div>{% endif %}
+  {% if latest_submissions is not None %}<div class="panel"><h2>آخرین پیام‌ها</h2><ul class="list-plain">{% for s in latest_submissions %}<li><a href="{% url 'dashboard:contacts_edit' s.pk %}">{% if not s.is_read %}<strong>{{ s.full_name }} — {{ s.subject }}</strong>{% else %}{{ s.full_name }} — {{ s.subject }}{% endif %}</a><span class="muted">{{ s.created_at|jdate }}</span></li>{% empty %}<li class="muted">پیامی دریافت نشده است.</li>{% endfor %}</ul></div>{% endif %}
+  {% if activity is not None %}<div class="panel"><div class="panel-head"><h2>فعالیت‌های اخیر</h2><a href="{% url 'dashboard:activity' %}">همه</a></div><ul class="list-plain">{% for l in activity %}<li><span>{{ l.username|default:"سیستم" }} — {{ l.get_action_display }} {{ l.object_repr }}</span><span class="muted">{{ l.created_at|jdate:"time" }}</span></li>{% empty %}<li class="muted">فعالیتی ثبت نشده است.</li>{% endfor %}</ul></div>{% endif %}
+</div>
+{% endblock %}

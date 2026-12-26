@@ -1,0 +1,21 @@
+{% extends "frontend/base.html" %}
+{% load cms_tags %}
+{% block content %}
+{% page_hero position.title sub=position.summary listing="careers" %}
+<section class="section"><div class="container two-col">
+  <div>
+    <div class="meta-row">{% if position.department %}<span>واحد: {{ position.department }}</span>{% endif %}{% if position.location %}<span>محل: {{ position.location }}</span>{% endif %}<span>{{ position.get_employment_type_display }}</span>{% if position.deadline %}<span>مهلت: {{ position.deadline|jdate }}</span>{% endif %}</div>
+    {% if position.description %}<h2>شرح موقعیت</h2><div class="prose">{{ position.description|safe }}</div>{% endif %}
+    {% if position.requirements %}<h2>شرایط احراز</h2><div class="prose">{{ position.requirements|safe }}</div>{% endif %}
+  </div>
+  <aside class="side-box">
+    {% if accepting %}
+    <h2 style="font-size:1.1rem">ارسال درخواست</h2>
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% include "components/form_fields.html" %}
+      <button class="btn btn-primary" type="submit" style="margin-top:1rem">ارسال درخواست</button>
+    </form>
+    {% else %}<p>مهلت ارسال درخواست برای این موقعیت به پایان رسیده است.</p>{% endif %}
+  </aside>
+</div></section>
+{% endblock %}

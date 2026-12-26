@@ -1,0 +1,23 @@
+{% include "components/n3_open.html" %}
+  <div class="n3-container">
+    <div class="n3-bento n3-bento-{{ s.layout|default:'5a' }}">
+      {% for it in s.items %}
+      <div class="n3-card-related">
+        <div class="n3-card-related__image">
+          {% if it.video %}
+          <div class="n3-loop-video" data-loop-video>
+            <video data-src="{{ it.video.playback_url }}" muted playsinline preload="none" aria-hidden="true" class="is-active"{% if it.image %} poster="{{ it.image.url }}"{% elif it.video.poster %} poster="{{ it.video.poster.url }}"{% endif %}></video>
+            {% if it.video2 %}<video data-src="{{ it.video2.playback_url }}" muted playsinline preload="none" aria-hidden="true"></video>{% endif %}
+            <div class="n3-video-controls"><button type="button" class="n3-video-controls__button" data-loop-toggle aria-pressed="false"><span class="i-pause">{% icon "pause" 14 "icon" "توقف" %}</span><span class="i-play" hidden>{% icon "play" 14 "icon" "پخش" %}</span></button></div>
+          </div>
+          {% elif it.image %}{% picture it.image "n3-image" "(min-width:1024px) 50vw, 100vw" %}
+          {% else %}<div class="media-fallback"></div>{% endif %}
+          <span class="n3-card-related__icon" aria-hidden="true">{% icon "nav-arrow" 26 "icon flip-rtl" %}</span>
+        </div>
+        <div class="n3-card-related__content"><div class="n3-card-related__button"><span dir="auto">{{ it.label }}</span></div></div>
+        {% if it.link %}<a href="{{ it.link }}" class="n3-card-related__link"><span class="sr-only">{{ it.label }}</span></a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

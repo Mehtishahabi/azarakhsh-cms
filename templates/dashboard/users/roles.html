@@ -1,0 +1,9 @@
+{% extends "dashboard/base.html" %}
+{% block title %}نقش‌ها{% endblock %}
+{% block content %}
+<div class="page-head"><h1>نقش‌ها و مجوزها</h1><a class="btn btn-primary" href="{% url 'dashboard:role_create' %}">{% icon "plus" 16 %} نقش جدید</a></div>
+<div class="panel"><table class="data"><thead><tr><th>نقش</th><th>توضیحات</th><th>تعداد مجوز</th><th>کاربران</th><th></th></tr></thead><tbody>
+{% for r in roles %}<tr><td><strong>{{ r.title }}</strong>{% if r.is_system %} <span class="status">سیستمی</span>{% endif %}</td><td class="muted">{{ r.description }}</td><td>{{ r.group.permissions.count|fa_digits }}</td><td>{{ r.group.user_set.count|fa_digits }}</td><td><a class="btn btn-sm" href="{% url 'dashboard:role_edit' r.pk %}">ویرایش مجوزها</a></td></tr>
+{% empty %}<tr><td colspan="5" class="empty">نقشی تعریف نشده است. دستور <code>init_site</code> را اجرا کنید.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

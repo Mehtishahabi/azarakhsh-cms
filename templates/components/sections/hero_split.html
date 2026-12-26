@@ -1,0 +1,12 @@
+{% include "components/section_open.html" %}
+  <div class="container hero-split media-{{ s.media_side|default:'end' }}">
+    <div{% if style.animation != 'none' %} data-animate="{{ style.animation|default:'fade-up' }}"{% endif %}>
+      {% if s.eyebrow %}<p class="eyebrow">{{ s.eyebrow }}</p>{% endif %}
+      {% if s.title %}{% if is_first %}<h1>{{ s.title }}</h1>{% else %}<h2>{{ s.title }}</h2>{% endif %}{% endif %}
+      {% if s.subtitle %}<p class="lead">{{ s.subtitle }}</p>{% endif %}
+      {% if s.body %}<p>{{ s.body|linebreaksbr }}</p>{% endif %}
+      {% include "components/cta_buttons.html" with primary="btn-primary" %}
+    </div>
+    <div class="split-media ratio">{% include "components/media.html" with m=s.media poster=s.poster eager=is_first %}</div>
+  </div>
+</section>
