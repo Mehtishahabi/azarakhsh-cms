@@ -34,7 +34,7 @@ def article_list(request, category=None, tag=None):
     page = Paginator(qs, 9).get_page(request.GET.get("page"))
     seo = build_seo(request, category, title=title, description=getattr(category, "description", ""), breadcrumbs=crumbs,
                     robots="noindex,follow" if (q or tag) else None)
-    return render(request, "frontend/blog/list.html", {"page_obj": page, "categories": ArticleCategory.objects.all(), "category": category, "tag": tag, "q": q, "kind": kind, "seo": seo})
+    return render(request, "frontend/blog/list.html", {"page_obj": page, "categories": ArticleCategory.objects.filter(articles__status="published").distinct(), "category": category, "tag": tag, "q": q, "kind": kind, "seo": seo})
 
 
 def category_detail(request, slug):

@@ -206,7 +206,7 @@ body.n3.theme-cine .page-hero .breadcrumbs, body.n3.theme-cine .page-hero .bread
 /* =========================================================== product card (all three styles) */
 .theme-cine .product-card { display: flex; flex-direction: column; color: var(--color-text); text-decoration: none; aspect-ratio: auto; }
 .theme-cine .product-card :is(.pc-img, .ratio) { position: relative; aspect-ratio: 1; background: var(--pg-soft); inset: auto; border-radius: 0; overflow: hidden; }
-.theme-cine .product-card :is(.pc-img, .ratio) :is(img, video, picture, .media-fallback) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 8%; box-sizing: border-box; transition: transform .6s var(--pg-ease); }
+.theme-cine .product-card :is(.pc-img, .ratio) :is(img, video, picture, .media-fallback) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; transition: transform .6s var(--pg-ease); }
 .theme-cine .product-card:hover :is(.pc-img, .ratio) img { transform: scale(1.04); }
 .theme-cine .product-card .pc-fade, .theme-cine .product-card .pc-arrow { display: none; }
 .theme-cine .product-card .pc-title, .theme-cine .product-card .pc-body { position: static; inset: auto; padding: 1.1rem 1.2rem 1.25rem; color: var(--color-text); background: none; display: grid; gap: .3rem; border-top: 1px solid var(--pg-line); }
@@ -264,8 +264,7 @@ body.n3.theme-cine .page-hero .breadcrumbs, body.n3.theme-cine .page-hero .bread
 .theme-cine input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--color-text); }
 .theme-cine .errorlist { color: #b42318; font-size: .82rem; list-style: none; padding: 0; margin: .35rem 0 0; }
 
-/* white-background packshots blend into the soft tile instead of showing a white box */
-.theme-cine .product-card :is(.pc-img, .ratio) img, .theme-cine .pd-viewer img, .theme-cine .pd-stage img, .theme-cine .pd-thumb img { mix-blend-mode: multiply; }
+/* product media are photographs: full-bleed, no blending (multiply darkened them on dark palettes) */
 /* beat n3.css (body.n3 …) for form fields and primary buttons */
 body.n3.theme-cine :is(textarea, input[type="text"], input[type="email"], input[type="tel"], input[type="search"], select) { background: var(--color-background); border: 1px solid var(--pg-line); box-shadow: none; }
 body.n3.theme-cine .btn-primary, body.n3.theme-cine button.btn-primary { background: var(--color-text); border: 1px solid var(--color-text); color: var(--color-background); box-shadow: none; }
