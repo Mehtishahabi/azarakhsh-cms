@@ -12,9 +12,9 @@ body.theme-cine:not(.cine-has-overlay-header) .cine-logo--dark { display: inline
 body.theme-cine:not(.cine-has-overlay-header) .cine-header :focus-visible { outline-color: var(--color-text); }
 
 /* ---------- side menu: frosted white glass, dark text */
-.cine-menu__scrim { background: rgba(255, 255, 255, .35); }
+.cine-menu__scrim { background: color-mix(in srgb, var(--color-background) 35%, transparent); }
 .cine-menu__panel { color: var(--color-text); border-color: var(--cine-line);
-  background: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .86)); box-shadow: 0 30px 80px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .9); }
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-background) 94%, transparent), color-mix(in srgb, var(--color-surface) 88%, transparent)); box-shadow: 0 30px 80px rgba(0, 0, 0, .18), inset 0 1px 0 color-mix(in srgb, var(--color-text) 10%, transparent); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .cine-menu__panel { background: var(--color-background); } }
 .theme-cine .cine-menu a.cine-menu__close { color: var(--color-text); background: var(--color-surface); border-color: var(--cine-line); }
 .cine-menu__close:hover { background: color-mix(in srgb, var(--color-text) 8%, var(--color-surface)); }
@@ -46,7 +46,7 @@ body.theme-cine:not(.cine-has-overlay-header) .cine-header :focus-visible { outl
 .cine-signature__text { color: var(--color-primary); }
 
 /* ---------- floating notice */
-.cine-notice { background: rgba(255, 255, 255, .96); color: var(--color-text); border-color: var(--cine-line); box-shadow: 0 10px 40px rgba(0, 0, 0, .12); }
+.cine-notice { background: color-mix(in srgb, var(--color-surface) 96%, transparent); color: var(--color-text); border-color: var(--cine-line); box-shadow: 0 10px 40px rgba(0, 0, 0, .12); }
 .cine-notice__close { color: var(--color-text); }
 .cine-s a.cine-notice__cta { color: var(--color-text); border-color: var(--color-text); }
 .cine-s a.cine-notice__cta:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-background); }
@@ -64,13 +64,15 @@ body.theme-cine:not(.cine-has-overlay-header) .cine-header :focus-visible { outl
 .cine-footer :focus-visible { outline-color: var(--color-primary); }
 
 /* ---------- button contrast (base `body.n3.theme-cine a { color: inherit }` would turn solid buttons white-on-white) */
-body.theme-cine .cine-s a.cine-pill--solid, body.theme-cine .cine-s a.cine-btn:not(.cine-btn--ghost) { color: var(--color-text); }
-body.theme-cine .cine-s a.cine-pill--solid:hover { color: #fff; }
+body.theme-cine .cine-s a.cine-btn:not(.cine-btn--ghost) { color: var(--color-text); }
+body.theme-cine .cine-s a.cine-pill--solid { background: var(--color-primary); color: var(--color-background); }
+body.theme-cine .cine-s a.cine-pill--solid:hover { background: var(--color-text); color: var(--color-background); }
 body.theme-cine .cine-s a.cine-btn:not(.cine-btn--ghost):hover { color: var(--color-text); }
 
 
-/* signature artwork is white: keep this one band dark (as in the original) so it stays visible */
-.cine-s.cine-signature { background: var(--color-text); color: #fff; padding-block: clamp(3rem, 6vw, 5rem); }
-.cine-s.cine-signature .cine-heading { color: #fff; }
-.cine-s.cine-signature .cine-signature__text { color: #fff; }
+/* signature band: a deeper surface band so the wordmark artwork stays visible */
+.cine-s.cine-signature { background: var(--color-surface); color: var(--color-text); padding-block: clamp(3rem, 6vw, 5rem); }
+.cine-s.cine-signature .cine-heading { color: var(--color-text); }
+.cine-s.cine-signature .cine-signature__text { color: var(--color-primary); }
 .cine-models { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.cine-menu__search input { background: transparent; border: 0; box-shadow: none; }

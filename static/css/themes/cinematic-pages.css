@@ -76,7 +76,7 @@ body.n3.theme-cine .page-hero .lead { color: var(--color-muted); font-size: clam
 .theme-cine .btn { border-radius: 999px; min-height: 44px; padding-inline: 1.3rem; font-weight: 600; transition: transform .15s var(--pg-ease), background-color .15s, color .15s; }
 .theme-cine .btn:active { transform: scale(.97); }
 .theme-cine .btn-primary { background: var(--color-text); border-color: var(--color-text); color: var(--color-background); }
-.theme-cine .btn-primary:hover { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.theme-cine .btn-primary:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-background); }
 
 /* grids of cards */
 .theme-cine .grid { gap: clamp(1.25rem, 2.4vw, 2rem); }
@@ -269,5 +269,5 @@ body.n3.theme-cine .page-hero .breadcrumbs, body.n3.theme-cine .page-hero .bread
 /* beat n3.css (body.n3 …) for form fields and primary buttons */
 body.n3.theme-cine :is(textarea, input[type="text"], input[type="email"], input[type="tel"], input[type="search"], select) { background: var(--color-background); border: 1px solid var(--pg-line); box-shadow: none; }
 body.n3.theme-cine .btn-primary, body.n3.theme-cine button.btn-primary { background: var(--color-text); border: 1px solid var(--color-text); color: var(--color-background); box-shadow: none; }
-body.n3.theme-cine .btn-primary:hover { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+body.n3.theme-cine .btn-primary:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-background); }
 body.n3.theme-cine .btn-outline { background: transparent; border: 1px solid var(--pg-line); color: var(--color-text); }
